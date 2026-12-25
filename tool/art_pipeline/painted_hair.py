@@ -146,11 +146,21 @@ def stamp_head(layer, person):
 
     master = _read('body_source.png')
     size = (master.shape[1], master.shape[0])
+    # Shorter chins show more neck, so Mia's own jaw line is taken off it.
+    neck = master.copy()
+    neck[124:146, 150:187] = master[147, 150:187]
     for outline in (NECK, spline(EAR_LEFT, closed=True), spline(EAR_RIGHT, closed=True)):
         shape = _place(_poly(outline, size), x0, y0, SCALE)[..., 0]
         grown = shape if outline is NECK else np.clip(_blur(shape, 1.8) * 2.6, 0, 1)
-        layer._over(0, 0, np.clip(_sharpen(_place(master, x0, y0, SCALE)) * new_faces.rgb(skin_of(person)) / mia_skin, 0, 1), grown)
+        layer._over(0, 0, np.clip(_sharpen(_place(neck if outline is NECK else master, x0, y0, SCALE)) * new_faces.rgb(skin_of(person)) / mia_skin, 0, 1), grown)
 
+    if character_id == 'eva':
+        # Strands cross her left brow in the painting, so her clear right one is mirrored.
+        h, w, _ = source.shape
+        rows = np.clip(np.arange(h) - 4, 0, h - 1)
+        cols = np.clip(np.rint(325 - 2 * dx - np.arange(w)).astype(int), 0, w - 1)
+        patch = _blur(_ellipse((h, w), 139 - dx, 80 - dy, 16, 7.5).astype(np.float32), 1.2)[..., None]
+        source = source * (1 - patch) + source[rows][:, cols] * patch
     # Forehead first, at native size: anything there that is not skin is hair.
     h, w, _ = source.shape
     yy, xx = np.mgrid[:h, :w].astype(np.float32)
@@ -180,9 +190,6 @@ def stamp_head(layer, person):
     opening = EDGE_LEFT[:11][::-1] + EDGE_RIGHT[1:12] + [(200, 104), (129, 104)]
     opening = [(x, y - 11) if y < 50 and 150 < x < 176 else (x, y) for x, y in opening]
     plate = _poly(opening, size)
-    if character_id == 'eva':
-        # Her own hairstyle leaves a wider forehead showing.
-        plate = np.maximum(plate, _ellipse(plate.shape, 166, 75, 36, 35))
     upper = _place(plate, x0, y0, SCALE)[..., 0]
     upper = np.clip(_blur(upper, 3) * 3, 0, 1)
     rows = np.arange(H, dtype=np.float32)[:, None]
@@ -190,8 +197,8 @@ def stamp_head(layer, person):
     low = np.clip((rows - brow_row) / 6, 0, 1)
     alpha = upper * (1 - low) + face_alpha * low
     colour = _sharpen(_place(clean, fx, fy, SCALE))
-    # Soft shadow the bangs cast on the forehead. Eva's own hair has another hairline.
-    hair = crown()[1] * (character_id != 'eva')
+    # Soft shadow the bangs cast on the forehead.
+    hair = crown()[1]
     shade = np.clip(_blur(np.roll(hair, 5, axis=0), 5) - .12, 0, 1)[..., None] * (1 - np.clip((rows - y0 - 60 * SCALE) / 40, 0, 1))[..., None]
     colour = colour * (1 - shade * np.array([.05, .3, .42], dtype=np.float32) * .8)
     colour = np.clip(colour, 0, 1)
@@ -762,7 +769,13 @@ def half_up(back, front, rng):
     _bun(front, rng, 40, 27, False)
 
 
-DRAWERS = dict(long_straight=long_straight, long_wavy=long_wavy, high_ponytail=high_ponytail, low_ponytail=low_ponytail,
+def eva_waves(back, front, rng):
+    """The painted waves, worn a little longer."""
+    back.over(*_squeezed(1.14, 1.0, 190))
+    _crown_on(front, False)
+
+
+DRAWERS = dict(eva_waves=eva_waves, long_straight=long_straight, long_wavy=long_wavy, high_ponytail=high_ponytail, low_ponytail=low_ponytail,
                double_ponytail=double_ponytail, braided=braided, messy_bun=messy_bun, high_bun=high_bun, short_bob=short_bob,
                shoulder_wavy=shoulder_wavy, half_up=half_up, curly=curly)
 

@@ -242,6 +242,11 @@ CHARACTERS = [
     dict(id='aria', name='Aria', style='long_straight', accessories=['acc_necklace_layered', 'acc_earrings_gold'], tagline='Calm, confident and classy'),
     dict(id='chloe', name='Chloe', style='half_up', accessories=['acc_earrings_drops'], tagline='Dreamy with snowy blonde waves'),
     dict(id='nina', name='Nina', style='short_bob', accessories=['acc_clip_star'], tagline='Playful with a candy-pink bob'),
+    dict(id='hana', name='Hana', style='double_ponytail', accessories=['acc_earrings_small'], tagline='Cosy, cute and always smiling'),
+    dict(id='priya', name='Priya', style='low_ponytail', accessories=['acc_earrings_drops'], tagline='Graceful with an eye for colour'),
+    dict(id='isla', name='Isla', style='shoulder_wavy', accessories=['acc_hairband_knot'], tagline='Sun-kissed and easy-going'),
+    dict(id='amara', name='Amara', style='high_bun', accessories=['acc_earrings_hoops'], tagline='Striking, strong and stylish'),
+    dict(id='luna', name='Luna', style='high_ponytail', accessories=['acc_clip_star'], tagline='A little magic in moonlit lilac'),
 ]
 
 _by_id = {i.id: i for i in ALL}

@@ -17,7 +17,8 @@ ITEM_FIELDS = ('id', 'name', 'category', 'assetPath', 'thumbnailPath', 'layerInd
 FORMATS = {'WEBP', 'PNG'}
 CATEGORY_MINIMUM = dict(tops=20, bottoms=20, dresses=20, jackets=10, shoes=10)
 THUMB_SIZE = (240, 240)
-CHARACTERS = ['mia', 'emma', 'lily', 'sofia', 'ava', 'eva', 'zara', 'ruby', 'aria', 'chloe', 'nina']
+CHARACTERS = ['mia', 'emma', 'lily', 'sofia', 'ava', 'eva', 'zara', 'ruby', 'aria', 'chloe', 'nina',
+              'hana', 'priya', 'isla', 'amara', 'luna']
 errors = []
 checked = 0
 

@@ -404,6 +404,186 @@
     "height": 0.1167
    },
    "bodyLayerIndex": 30
+  },
+  {
+   "id": "hana",
+   "name": "Hana",
+   "order": 12,
+   "tagline": "Cosy, cute and always smiling",
+   "portraitPath": "assets/characters/hana/portrait.webp",
+   "previewPath": "assets/characters/hana/preview.webp",
+   "defaultHairstyleId": "hair_double_ponytail",
+   "defaultAccessoryIds": [
+    "acc_earrings_small"
+   ],
+   "body": {
+    "assetPath": "assets/characters/hana/body.webp",
+    "anchorX": 0.21191,
+    "anchorY": 0.04102,
+    "width": 0.60059,
+    "height": 0.94287
+   },
+   "baseTop": {
+    "layerIndex": 41,
+    "assetPath": "assets/characters/hana/base_top.webp",
+    "anchorX": 0.37305,
+    "anchorY": 0.19043,
+    "width": 0.26465,
+    "height": 0.13428
+   },
+   "baseBottom": {
+    "layerIndex": 40,
+    "assetPath": "assets/characters/hana/base_bottom.webp",
+    "anchorX": 0.33008,
+    "anchorY": 0.38281,
+    "width": 0.3584,
+    "height": 0.1167
+   },
+   "bodyLayerIndex": 30
+  },
+  {
+   "id": "priya",
+   "name": "Priya",
+   "order": 13,
+   "tagline": "Graceful with an eye for colour",
+   "portraitPath": "assets/characters/priya/portrait.webp",
+   "previewPath": "assets/characters/priya/preview.webp",
+   "defaultHairstyleId": "hair_low_ponytail",
+   "defaultAccessoryIds": [
+    "acc_earrings_drops"
+   ],
+   "body": {
+    "assetPath": "assets/characters/priya/body.webp",
+    "anchorX": 0.21191,
+    "anchorY": 0.04102,
+    "width": 0.60059,
+    "height": 0.94287
+   },
+   "baseTop": {
+    "layerIndex": 41,
+    "assetPath": "assets/characters/priya/base_top.webp",
+    "anchorX": 0.37305,
+    "anchorY": 0.19043,
+    "width": 0.26465,
+    "height": 0.13428
+   },
+   "baseBottom": {
+    "layerIndex": 40,
+    "assetPath": "assets/characters/priya/base_bottom.webp",
+    "anchorX": 0.33008,
+    "anchorY": 0.38281,
+    "width": 0.3584,
+    "height": 0.1167
+   },
+   "bodyLayerIndex": 30
+  },
+  {
+   "id": "isla",
+   "name": "Isla",
+   "order": 14,
+   "tagline": "Sun-kissed and easy-going",
+   "portraitPath": "assets/characters/isla/portrait.webp",
+   "previewPath": "assets/characters/isla/preview.webp",
+   "defaultHairstyleId": "hair_shoulder_wavy",
+   "defaultAccessoryIds": [
+    "acc_hairband_knot"
+   ],
+   "body": {
+    "assetPath": "assets/characters/isla/body.webp",
+    "anchorX": 0.21191,
+    "anchorY": 0.04102,
+    "width": 0.60059,
+    "height": 0.94287
+   },
+   "baseTop": {
+    "layerIndex": 41,
+    "assetPath": "assets/characters/isla/base_top.webp",
+    "anchorX": 0.37305,
+    "anchorY": 0.19043,
+    "width": 0.26465,
+    "height": 0.13428
+   },
+   "baseBottom": {
+    "layerIndex": 40,
+    "assetPath": "assets/characters/isla/base_bottom.webp",
+    "anchorX": 0.33008,
+    "anchorY": 0.38281,
+    "width": 0.3584,
+    "height": 0.1167
+   },
+   "bodyLayerIndex": 30
+  },
+  {
+   "id": "amara",
+   "name": "Amara",
+   "order": 15,
+   "tagline": "Striking, strong and stylish",
+   "portraitPath": "assets/characters/amara/portrait.webp",
+   "previewPath": "assets/characters/amara/preview.webp",
+   "defaultHairstyleId": "hair_high_bun",
+   "defaultAccessoryIds": [
+    "acc_earrings_hoops"
+   ],
+   "body": {
+    "assetPath": "assets/characters/amara/body.webp",
+    "anchorX": 0.21191,
+    "anchorY": 0.04102,
+    "width": 0.60059,
+    "height": 0.94287
+   },
+   "baseTop": {
+    "layerIndex": 41,
+    "assetPath": "assets/characters/amara/base_top.webp",
+    "anchorX": 0.37305,
+    "anchorY": 0.19043,
+    "width": 0.26465,
+    "height": 0.13428
+   },
+   "baseBottom": {
+    "layerIndex": 40,
+    "assetPath": "assets/characters/amara/base_bottom.webp",
+    "anchorX": 0.33008,
+    "anchorY": 0.38281,
+    "width": 0.3584,
+    "height": 0.1167
+   },
+   "bodyLayerIndex": 30
+  },
+  {
+   "id": "luna",
+   "name": "Luna",
+   "order": 16,
+   "tagline": "A little magic in moonlit lilac",
+   "portraitPath": "assets/characters/luna/portrait.webp",
+   "previewPath": "assets/characters/luna/preview.webp",
+   "defaultHairstyleId": "hair_high_ponytail",
+   "defaultAccessoryIds": [
+    "acc_clip_star"
+   ],
+   "body": {
+    "assetPath": "assets/characters/luna/body.webp",
+    "anchorX": 0.21191,
+    "anchorY": 0.04102,
+    "width": 0.60059,
+    "height": 0.94287
+   },
+   "baseTop": {
+    "layerIndex": 41,
+    "assetPath": "assets/characters/luna/base_top.webp",
+    "anchorX": 0.37305,
+    "anchorY": 0.19043,
+    "width": 0.26465,
+    "height": 0.13428
+   },
+   "baseBottom": {
+    "layerIndex": 40,
+    "assetPath": "assets/characters/luna/base_bottom.webp",
+    "anchorX": 0.33008,
+    "anchorY": 0.38281,
+    "width": 0.3584,
+    "height": 0.1167
+   },
+   "bodyLayerIndex": 30
   }
  ],
  "items": [
@@ -5334,7 +5514,7 @@
    "name": "Eva Long Waves",
    "category": "hair",
    "subgroup": null,
-   "assetPath": "painted://eva_waves/front",
+   "assetPath": "assets/clothing/hairstyles/eva_waves/front.webp",
    "thumbnailPath": "assets/clothing/hairstyles/eva_waves/thumb.webp",
    "layerIndex": 120,
    "premium": false,
@@ -5345,8 +5525,8 @@
     {
      "id": "default",
      "name": "Original",
-     "swatch": "#CDB6F0",
-     "assetPath": "painted://eva_waves/front",
+     "swatch": "#8A5A3A",
+     "assetPath": "assets/clothing/hairstyles/eva_waves/front.webp",
      "thumbnailPath": "assets/clothing/hairstyles/eva_waves/thumb.webp",
      "extraAssetPaths": []
     }
@@ -5354,18 +5534,18 @@
    "conflictsWith": [],
    "extraLayers": [
     {
-     "assetPath": "painted://eva_waves/back",
+     "assetPath": "assets/clothing/hairstyles/eva_waves/back.webp",
      "layerIndex": 20,
-     "anchorX": 0,
-     "anchorY": 0,
-     "width": 1,
-     "height": 1
+     "anchorX": 0.22461,
+     "anchorY": 0.01758,
+     "width": 0.53516,
+     "height": 0.36816
     }
    ],
-   "anchorX": 0,
-   "anchorY": 0,
-   "width": 1,
-   "height": 1
+   "anchorX": 0.30859,
+   "anchorY": 0.01758,
+   "width": 0.36328,
+   "height": 0.1001
   },
   {
    "id": "acc_headband_lilac",

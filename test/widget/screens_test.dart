@@ -90,22 +90,22 @@ void main() {
 
   testWidgets('the last character can be scrolled to and picked', (tester) async {
     final c = await launch(tester, route: Routes.characters, size: compactPhone);
-    await tester.ensureVisible(find.byKey(const Key('pick_nina')));
+    await tester.ensureVisible(find.byKey(const Key('pick_luna')));
     await settle(tester);
-    await tester.tap(find.byKey(const Key('pick_nina')));
+    await tester.tap(find.byKey(const Key('pick_luna')));
     await settle(tester);
-    expect(c.read(selectedCharacterIdProvider), 'nina');
-    expect(find.text('Dress Nina'), findsOneWidget);
+    expect(c.read(selectedCharacterIdProvider), 'luna');
+    expect(find.text('Dress Luna'), findsOneWidget);
   });
 
   group('Dressing room', () {
     testWidgets('the strip scrolls to a character further down', (tester) async {
       final c = await launch(tester, route: Routes.dress, size: compactPhone);
-      await tester.ensureVisible(find.byKey(const Key('strip_nina')));
+      await tester.ensureVisible(find.byKey(const Key('strip_luna')));
       await settle(tester);
-      await tester.tap(find.byKey(const Key('strip_nina')));
+      await tester.tap(find.byKey(const Key('strip_luna')));
       await settle(tester);
-      expect(c.read(selectedCharacterIdProvider), 'nina');
+      expect(c.read(selectedCharacterIdProvider), 'luna');
       expect(tester.takeException(), isNull);
     });
 

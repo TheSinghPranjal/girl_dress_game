@@ -5,6 +5,7 @@ Run from the repository root:  python3 tool/art_pipeline/build.py
 Add --figures to redraw only the faces, bodies and hairstyles.
 Art is deterministic: the same recipe always produces the same file.
 """
+import functools
 import json
 import multiprocessing as mp
 import os
@@ -107,6 +108,30 @@ def build_item(index):
     return data
 
 
+@functools.lru_cache(None)
+def thumbnail_bust():
+    """A plain head and shoulders for hair thumbnails, and where loose hair behind it fades."""
+    figure = P.body_layer(PH.skin_of('mia'))
+    PH.stamp_head(figure, 'mia')
+    rows, cols = np.mgrid[:H, :W].astype(np.float32)
+    fade = np.clip((530 - rows) / 90, 0, 1)
+    alpha = Image.fromarray((np.clip(figure.alpha, 0, 1) * fade * 255).astype(np.uint8))
+    bust = Image.new('RGBA', (W, H), (246, 222, 208, 255))
+    bust.putalpha(alpha)
+    # Hair glimpsed between the arms and the body makes no sense without them.
+    inner = np.clip((165 - np.abs(cols - W / 2)) / 20, 0, 1) * np.clip((rows - 430) / 60, 0, 1)
+    # Nor should hair hidden by the shoulders show through as they fade.
+    hidden = np.clip(figure.alpha, 0, 1) * np.clip((rows - 425) / 10, 0, 1)
+    return bust, (1 - inner) * (1 - hidden)
+
+
+def save_hair_thumb(back, front, box, path):
+    bust, keep = thumbnail_bust()
+    behind = back.to_image()
+    behind.putalpha(Image.fromarray((np.asarray(behind.getchannel('A'), dtype=np.float32) * keep).astype(np.uint8)))
+    save_thumb([behind, bust, front.to_image()], box, path)
+
+
 def build_hair(style):
     folder = os.path.join(ASSETS, 'clothing', 'hairstyles', style)
     os.makedirs(folder, exist_ok=True)
@@ -117,7 +142,7 @@ def build_hair(style):
         save_crop(back, bb, os.path.join(folder, f"{ch['id']}_back.webp"))
         save_crop(front, fb, os.path.join(folder, f"{ch['id']}_front.webp"))
         box = union(bb, fb)
-        save_thumb([back.to_image(), front.to_image()], box, os.path.join(folder, f"{ch['id']}_thumb.webp"))
+        save_hair_thumb(back, front, box, os.path.join(folder, f"{ch['id']}_thumb.webp"))
         meta = meta or dict(front=placement(fb), back=placement(bb))
     prefix = f'assets/clothing/hairstyles/{style}/{{character}}'
     return dict(id=f'hair_{style}', name=PH.STYLES[style], category='hair', subgroup=None, assetPath=f'{prefix}_front.webp',
@@ -202,21 +227,35 @@ def painted_item(id, name, layer, thumb, asset, images, subgroup=None, compatibl
                 conflictsWith=list(conflicts), extraLayers=list(extra), **FULL_CANVAS)
 
 
+def build_eva_hair():
+    """Eva's own hairstyle, which no other girl wears."""
+    folder = os.path.join(ASSETS, 'clothing', 'hairstyles', 'eva_waves')
+    os.makedirs(folder, exist_ok=True)
+    back, front = PH.hair_layers('eva_waves', 'eva')
+    bb, fb = bbox_of(back), bbox_of(front)
+    paths = {name: os.path.join(folder, name + '.webp') for name in ('back', 'front', 'thumb')}
+    save_crop(back, bb, paths['back'])
+    save_crop(front, fb, paths['front'])
+    images = [back.to_image(), front.to_image()]
+    save_hair_thumb(back, front, union(bb, fb), paths['thumb'])
+    variant = dict(id='default', name='Original', swatch='#8A5A3A', assetPath=rel(paths['front']), thumbnailPath=rel(paths['thumb']), extraAssetPaths=[])
+    item = dict(id='hair_eva_waves', name='Eva Long Waves', category='hair', subgroup=None, assetPath=rel(paths['front']),
+                thumbnailPath=rel(paths['thumb']), layerIndex=C.LAYER['front_hair'], premium=False, compatibleCharacters=['eva'],
+                colorVariants=[variant], conflictsWith=[],
+                extraLayers=[dict(assetPath=rel(paths['back']), layerIndex=C.LAYER['back_hair'], **placement(bb))], **placement(fb))
+    return item, images
+
+
 def build_painted():
     """Renders the code-painted layers, then makes their thumbnails and previews."""
-    # Flutter refuses to run if a folder listed in pubspec.yaml is missing.
-    os.makedirs(os.path.join(ASSETS, 'clothing', 'hairstyles', 'eva_waves'), exist_ok=True)
     subprocess.run(['flutter', 'test', 'tool/painted_art/render_painted_test.dart'], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
-    back, front = painted_png('eva_waves_back'), painted_png('eva_waves_front')
     band, hearts = painted_png('headband_lilac'), painted_png('earrings_heart')
-    hair_folder = os.path.join(ASSETS, 'clothing', 'hairstyles', 'eva_waves')
     accessories = os.path.join(ASSETS, 'clothing', 'accessories', 'thumbs')
     earrings = [i.id for i in C.ALL if i.group == 'earrings']
     head_top = [i.id for i in C.ALL if i.group == 'headwear']
+    eva_hair, (back, front) = build_eva_hair()
     items = [
-        painted_item('hair_eva_waves', 'Eva Long Waves', C.LAYER['front_hair'], os.path.join(hair_folder, 'thumb.webp'), 'painted://eva_waves/front',
-                     [back, front], compatible=['eva'],
-                     extra=[dict(assetPath='painted://eva_waves/back', layerIndex=C.LAYER['back_hair'], **FULL_CANVAS)]),
+        eva_hair,
         painted_item('acc_headband_lilac', 'Lilac Bow Headband', C.LAYER['hair_acc'], os.path.join(accessories, 'acc_headband_lilac.webp'),
                      'painted://headband_lilac', [band], conflicts=head_top),
         painted_item('acc_earrings_heart', 'Pink Heart Earrings', C.LAYER['hair_acc'], os.path.join(accessories, 'acc_earrings_heart.webp'),

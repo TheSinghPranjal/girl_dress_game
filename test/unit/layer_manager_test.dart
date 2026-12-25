@@ -147,7 +147,7 @@ void main() {
     });
   });
 
-  test('Eva wears her code-painted hair, headband and earrings', () {
+  test('Eva wears her own waves, headband and earrings', () {
     final layers = ClothingLayerManager(
       catalog,
     ).resolve(Outfit.initial(catalog.character('eva')));
@@ -156,11 +156,16 @@ void main() {
         .where(PaintedArt.handles)
         .toList();
     expect(painted, [
-      'painted://eva_waves/back',
-      'painted://eva_waves/front',
       'painted://headband_lilac',
       'painted://earrings_heart',
     ]);
+    expect(
+      layers.map((l) => l.assetPath),
+      containsAll([
+        'assets/clothing/hairstyles/eva_waves/back.webp',
+        'assets/clothing/hairstyles/eva_waves/front.webp',
+      ]),
+    );
     expect(
       catalog.itemsFor(WardrobeCategory.hair, 'eva').map((i) => i.id),
       contains('hair_eva_waves'),

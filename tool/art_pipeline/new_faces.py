@@ -3,6 +3,9 @@
 Each starts from a painted face, whose features are then reshaped and recoloured,
 so she has her own look but the same brushwork. Points are pixels of
 body_source.png, like in painted_hair.py. Scales of 1 leave a feature alone.
+
+A cut is the face's outline: width at the cheekbones, jaw and chin, then how
+much longer the chin is.
 """
 import numpy as np
 from PIL import Image
@@ -15,15 +18,25 @@ MARKS = dict(
 
 RECIPES = dict(
     zara=dict(base='sofia', skin='#A86E4B', iris='#5B3115', lip='#B0484F', brow='#1D1310', hair=('#0E0A0B', '#2A1D1B', '#4E3831', '#9A7F72'),
-              eye=(1.06, 1.16), tilt=5, spacing=1.5, brow_lift=-1.5, brow_size=1.25, mouth=(1.06, 1.32), nose=1.22, jaw=1.03, chin=0),
+              eye=(1.06, 1.16), tilt=5, spacing=1.5, brow_lift=-1.5, brow_size=1.25, mouth=(1.06, 1.32), nose=1.22, cut=(1.04, 1.05, 1.10, 0)),
     ruby=dict(base='emma', skin='#FFE3D2', iris='#4E9A5B', lip='#E0705F', brow='#9A4A22', hair=('#6E2411', '#B4481F', '#E07A3C', '#FFC58F'),
-              eye=(1.10, 1.18), tilt=-5, spacing=.5, brow_lift=-2, brow_size=.95, mouth=(.86, .95), nose=.86, jaw=1.09, chin=-3, freckles=True),
+              eye=(1.10, 1.18), tilt=-5, spacing=.5, brow_lift=-2, brow_size=.95, mouth=(.86, .95), nose=.86, cut=(1.04, 1.07, 1.16, -3), freckles=True),
     aria=dict(base='ava', skin='#DDA273', iris='#A9742B', lip='#C2525C', brow='#2C1A12', hair=('#24130D', '#4A2A1C', '#74462E', '#BC8E6C'),
-              eye=(1.12, .84), tilt=8, spacing=0, brow_lift=.5, brow_size=1.3, mouth=(1.12, 1.18), nose=1.0, jaw=.93, chin=2.5, mole=(181, 116)),
+              eye=(1.12, .84), tilt=8, spacing=0, brow_lift=.5, brow_size=1.3, mouth=(1.12, 1.18), nose=1.0, cut=(1.02, .90, .85, 4), mole=(181, 116)),
     chloe=dict(base='mia', skin='#FFE6D9', iris='#4C8FD0', lip='#E58095', brow='#A58A6A', hair=('#A9845C', '#E3C89E', '#F8E8C8', '#FFFBF0'),
-               eye=(.94, 1.10), tilt=-2, spacing=2.5, brow_lift=-3, brow_size=.8, mouth=(.80, 1.22), nose=.8, jaw=.95, chin=-1),
+               eye=(.94, 1.10), tilt=-2, spacing=2.5, brow_lift=-3, brow_size=.8, mouth=(.80, 1.22), nose=.8, cut=(1.03, .92, .80, -1)),
     nina=dict(base='sofia', skin='#F3C8A8', iris='#8463B8', lip='#C94F7C', brow='#7A3A52', hair=('#8C3557', '#D0658C', '#F29DB8', '#FFDDE6'),
-              eye=(.90, .88), tilt=6, spacing=-1.5, brow_lift=1, brow_size=1.1, mouth=(1.16, .90), nose=1.1, jaw=1.06, chin=1, mole=(150, 113)),
+              eye=(.90, .88), tilt=6, spacing=-1.5, brow_lift=1, brow_size=1.1, mouth=(1.16, .90), nose=1.1, cut=(1.0, 1.10, 1.0, 1), mole=(150, 113)),
+    hana=dict(base='lily', skin='#FFE4D0', iris='#4A2C1C', lip='#E8707F', brow='#23232E', hair=('#0D0F18', '#1E2436', '#37415E', '#8E9CC4'),
+              eye=(1.06, 1.12), tilt=-1, spacing=2.5, brow_lift=-1, brow_size=.9, mouth=(.80, 1.0), nose=.85, cut=(1.05, 1.10, 1.24, -4)),
+    priya=dict(base='ava', skin='#C58858', iris='#3E2415', lip='#B5605A', brow='#170F0D', hair=('#0C0808', '#231613', '#432C24', '#927263'),
+               eye=(1.14, 1.08), tilt=3, spacing=.5, brow_lift=0, brow_size=1.4, mouth=(1.02, 1.08), nose=1.12, cut=(.99, .97, 1.12, 6)),
+    isla=dict(base='emma', skin='#F2C6A0', iris='#6E8796', lip='#D2776C', brow='#7A5636', hair=('#5E4026', '#99713F', '#CDA366', '#F6DDAC'),
+              eye=(1.0, .88), tilt=1, spacing=1, brow_lift=1, brow_size=1.25, mouth=(1.18, 1.0), nose=1.1, cut=(1.01, 1.11, 1.32, 1), freckles=True),
+    amara=dict(base='sofia', skin='#7E4C35', iris='#7A4A1E', lip='#963A4A', brow='#140C0B', hair=('#1E0A10', '#4A1826', '#7A2C40', '#C4798A'),
+               eye=(1.12, .98), tilt=9, spacing=0, brow_lift=-2.5, brow_size=1.05, mouth=(.98, 1.25), nose=1.25, cut=(1.10, .95, .88, 3)),
+    luna=dict(base='mia', skin='#F8DACB', iris='#7C9AA8', lip='#C9698F', brow='#75688C', hair=('#5F5580', '#978CBC', '#C9C0E4', '#F6F2FF'),
+              eye=(1.14, 1.22), tilt=4, spacing=-.5, brow_lift=-1.5, brow_size=.85, mouth=(.90, 1.1), nose=.75, cut=(1.05, .89, .76, 1.5), mole=(188, 105)),
 )
 
 
@@ -77,9 +90,19 @@ def apply(character_id, colour, alpha, origin, scale, base_skin):
 
     # Where each finished pixel is read from: big shapes first, then features.
     sx, sy = nx.copy(), ny.copy()
-    low = _smooth(ny, 100, 124)
-    sx = centre + (sx - centre) / (1 + (recipe['jaw'] - 1) * low)
-    sy = sy - recipe['chin'] * _smooth(ny, 122, 141)
+    cheek, jaw, chin, longer = recipe['cut']
+    sy = sy - longer * _smooth(ny, 112, 141 + max(longer, 0))
+    rows = np.arange(80, 160, .5)
+    profile = np.interp(rows, [90, 101, 113, 123, 133, 141], [1, cheek, (cheek + jaw) / 2, jaw, chin, chin])
+    # Rounded off, so the jaw never has a corner.
+    kernel = np.hanning(27) / np.hanning(27).sum()
+    wider = np.interp(sy, rows, np.convolve(np.pad(profile, 13, mode='edge'), kernel, mode='valid'))
+    # Only the outline moves; the middle holds still so the mouth keeps its size.
+    edge = np.interp(sy, [95, 112, 121, 129, 137, 141], [37, 34, 29, 20, 9, 3])
+    still = 14 * (1 - _smooth(sy, 124, 131))
+    reach = np.abs(sx - centre)
+    stretch = np.maximum((edge * wider - still) / (edge - still), .2)
+    sx = centre + np.sign(sx - centre) * np.where(reach < still, reach, still + (reach - still) / stretch)
     dx, dy = np.zeros_like(sx), np.zeros_like(sy)
     for side, mark in ((-1, marks[0]), (1, marks[1])):
         cx, cy = mark[0] + side * recipe['spacing'], mark[1]
@@ -125,7 +148,7 @@ def _recolour(recipe, marks, face, nx, ny, base_skin):
         out = out * (1 - brow[..., None]) + rgb(recipe['brow']) * brow[..., None]
     mx, my = marks[2]
     mouth = _near(nx, ny, mx, my, 15, 9, .8)
-    teeth = mouth * _smooth(light, .72, .82) * (1 - _smooth(spread, .10, .19))
+    teeth = _near(nx, ny, mx, my - .5, 11, 4, .7) * _smooth(light, .72, .82) * (1 - _smooth(spread, .10, .19))
     out = out * (1 - teeth[..., None]) + face * teeth[..., None]
     rosy = (face[..., 0] - face[..., 1]) - (base_skin[0] - base_skin[1])
     lips = mouth * _smooth(rosy, .08, .2) * _smooth(light, .28, .42) * (1 - teeth)
