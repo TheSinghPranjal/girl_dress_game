@@ -36,7 +36,7 @@ it once final art is in place.
 
 | Group | Files |
 | --- | --- |
-| Each character (5) | `body`, `base_top`, `base_bottom`, `portrait` (320 x 320), `preview` (512 x 1024) |
+| Each character (6) | `body`, `base_top`, `base_bottom`, `portrait` (320 x 320), `preview` (512 x 1024) |
 | Each garment | One full image and one thumbnail per colour |
 | Backpack | Also a `__back` layer per colour |
 | Each hairstyle (12) | `<character>_back`, `<character>_front`, `<character>_thumb` for all 5 characters |

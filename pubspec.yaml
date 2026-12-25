@@ -72,6 +72,7 @@ flutter:
     - assets/backgrounds/
     - assets/characters/ava/
     - assets/characters/emma/
+    - assets/characters/eva/
     - assets/characters/lily/
     - assets/characters/mia/
     - assets/characters/sofia/
@@ -84,6 +85,7 @@ flutter:
     - assets/clothing/hairstyles/braided/
     - assets/clothing/hairstyles/curly/
     - assets/clothing/hairstyles/double_ponytail/
+    - assets/clothing/hairstyles/eva_waves/
     - assets/clothing/hairstyles/half_up/
     - assets/clothing/hairstyles/high_bun/
     - assets/clothing/hairstyles/high_ponytail/

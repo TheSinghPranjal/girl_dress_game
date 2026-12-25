@@ -1,7 +1,9 @@
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:girl_dress_game/services/dressing/painted/painted_art.dart';
 import 'package:girl_dress_game/models/clothing_layer.dart';
+import 'package:girl_dress_game/models/clothing_item.dart';
 import 'package:girl_dress_game/models/outfit.dart';
 import 'package:girl_dress_game/models/outfit_history.dart';
 import 'package:girl_dress_game/services/dressing/clothing_layer_manager.dart';
@@ -21,7 +23,9 @@ void main() {
     final base = manager.resolve(mia);
     expect(indexOf(base, 'base_top'), greaterThan(-1));
     expect(indexOf(base, 'base_bottom'), greaterThan(-1));
-    final dressed = manager.resolve(mia.copyWith(topId: 'top_white_floral_tee'));
+    final dressed = manager.resolve(
+      mia.copyWith(topId: 'top_white_floral_tee'),
+    );
     expect(indexOf(dressed, 'base_top'), -1);
     expect(indexOf(dressed, 'base_bottom'), greaterThan(-1));
   });
@@ -33,26 +37,49 @@ void main() {
   });
 
   test('layers paint in the documented order', () {
-    final layers = manager.resolve(mia.copyWith(
-      topId: 'top_white_floral_tee',
-      bottomId: 'bottom_blue_wide_jeans',
-      jacketId: 'jacket_blue_denim',
-      shoeId: 'shoes_white_sneakers',
-    ));
+    final layers = manager.resolve(
+      mia.copyWith(
+        topId: 'top_white_floral_tee',
+        bottomId: 'bottom_blue_wide_jeans',
+        jacketId: 'jacket_blue_denim',
+        shoeId: 'shoes_white_sneakers',
+      ),
+    );
     final order = layers.map((l) => l.layerIndex).toList();
     expect(order, [...order]..sort());
-    expect(indexOf(layers, '_back.webp'), lessThan(indexOf(layers, '/body.webp')));
-    expect(indexOf(layers, 'shoes_white'), lessThan(indexOf(layers, 'bottom_blue')));
-    expect(indexOf(layers, 'bottom_blue'), lessThan(indexOf(layers, 'top_white')));
-    expect(indexOf(layers, 'top_white'), lessThan(indexOf(layers, 'jacket_blue')));
-    expect(indexOf(layers, 'jacket_blue'), lessThan(indexOf(layers, '_front.webp')));
+    expect(
+      indexOf(layers, '_back.webp'),
+      lessThan(indexOf(layers, '/body.webp')),
+    );
+    expect(
+      indexOf(layers, 'shoes_white'),
+      lessThan(indexOf(layers, 'bottom_blue')),
+    );
+    expect(
+      indexOf(layers, 'bottom_blue'),
+      lessThan(indexOf(layers, 'top_white')),
+    );
+    expect(
+      indexOf(layers, 'top_white'),
+      lessThan(indexOf(layers, 'jacket_blue')),
+    );
+    expect(
+      indexOf(layers, 'jacket_blue'),
+      lessThan(indexOf(layers, '_front.webp')),
+    );
   });
 
   test('characters use their own body and hair files', () {
     final layers = manager.resolve(Outfit.initial(catalog.character('lily')));
     expect(layers.first.layerIndex, LayerOrder.backHair);
-    expect(layers.any((l) => l.assetPath == 'assets/characters/lily/body.webp'), isTrue);
-    expect(layers.any((l) => l.assetPath.contains('short_bob/lily_front')), isTrue);
+    expect(
+      layers.any((l) => l.assetPath == 'assets/characters/lily/body.webp'),
+      isTrue,
+    );
+    expect(
+      layers.any((l) => l.assetPath.contains('short_bob/lily_front')),
+      isTrue,
+    );
     expect(layers.any((l) => l.assetPath.contains('{character}')), isFalse);
   });
 
@@ -61,7 +88,12 @@ void main() {
       topId: 'top_pink_knit_sweater',
       colorVariants: {'top_pink_knit_sweater': 'blue'},
     );
-    expect(manager.resolve(outfit).any((l) => l.assetPath.endsWith('sweater__blue.webp')), isTrue);
+    expect(
+      manager
+          .resolve(outfit)
+          .any((l) => l.assetPath.endsWith('sweater__blue.webp')),
+      isTrue,
+    );
   });
 
   test('multi-layer accessories include their back layer', () {
@@ -72,9 +104,16 @@ void main() {
   });
 
   test('normalised placement scales with the canvas', () {
-    const placement = LayerPlacement(anchorX: .25, anchorY: .5, width: .5, height: .25);
-    expect(const ClothingPositionResolver().rectFor(placement, const Size(400, 800)),
-        const Rect.fromLTWH(100, 400, 200, 200));
+    const placement = LayerPlacement(
+      anchorX: .25,
+      anchorY: .5,
+      width: .5,
+      height: .25,
+    );
+    expect(
+      const ClothingPositionResolver().rectFor(placement, const Size(400, 800)),
+      const Rect.fromLTWH(100, 400, 200, 200),
+    );
   });
 
   group('history', () {
@@ -106,5 +145,44 @@ void main() {
       }
       expect(history.past.length, OutfitHistory.maxEntries);
     });
+  });
+
+  test('Eva wears her code-painted hair, headband and earrings', () {
+    final layers = ClothingLayerManager(
+      catalog,
+    ).resolve(Outfit.initial(catalog.character('eva')));
+    final painted = layers
+        .map((l) => l.assetPath)
+        .where(PaintedArt.handles)
+        .toList();
+    expect(painted, [
+      'painted://eva_waves/back',
+      'painted://eva_waves/front',
+      'painted://headband_lilac',
+      'painted://earrings_heart',
+    ]);
+    expect(
+      catalog.itemsFor(WardrobeCategory.hair, 'eva').map((i) => i.id),
+      contains('hair_eva_waves'),
+    );
+    expect(
+      catalog.itemsFor(WardrobeCategory.hair, 'mia').map((i) => i.id),
+      isNot(contains('hair_eva_waves')),
+    );
+  });
+
+  test('every painted layer in the catalogue can be drawn', () {
+    final paths = [
+      for (final item in catalog.items) ...[
+        item.assetPath,
+        for (final extra in item.extraLayers) extra.assetPath ?? '',
+      ],
+    ].where(PaintedArt.handles).toSet();
+    expect(paths, isNotEmpty);
+    for (final path in paths) {
+      final image = PaintedArt.render(path);
+      expect(image, isNotNull, reason: path);
+      image!.dispose();
+    }
   });
 }

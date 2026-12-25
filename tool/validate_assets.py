@@ -27,6 +27,8 @@ def fail(message):
 
 def check_image(path, expected=None, needs_alpha=True, owner=''):
     global checked
+    if path.startswith('painted://'):
+        return
     full = os.path.join(ROOT, path)
     if not os.path.isfile(full):
         fail(f'{owner}: missing file {path}')
@@ -53,8 +55,8 @@ def main():
         data = json.load(handle)
     canvas = (data['canvas']['width'], data['canvas']['height'])
     characters = data['characters']
-    if [c['id'] for c in characters] != ['mia', 'emma', 'lily', 'sofia', 'ava']:
-        fail('characters: expected mia, emma, lily, sofia, ava in order')
+    if [c['id'] for c in characters] != ['mia', 'emma', 'lily', 'sofia', 'ava', 'eva']:
+        fail('characters: expected mia, emma, lily, sofia, ava, eva in order')
     item_ids = [i.get('id') for i in data['items']]
     for duplicate in sorted({i for i in item_ids if item_ids.count(i) > 1}):
         fail(f'duplicate item id: {duplicate}')

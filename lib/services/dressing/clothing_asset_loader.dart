@@ -3,6 +3,8 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart';
 
+import 'painted/painted_art.dart';
+
 /// Decodes layer images once and keeps recent ones ready to reuse.
 ///
 /// Callers receive their own handle and must dispose it when finished.
@@ -29,6 +31,13 @@ class ClothingAssetLoader {
   Future<ui.Image?> _decode(String path) async {
     ui.Image? image;
     try {
+      if (PaintedArt.handles(path)) {
+        image = PaintedArt.render(path);
+        _cache[path] = image;
+        _pending.remove(path);
+        _evict();
+        return image;
+      }
       final data = await _bundle.load(path);
       final codec = await ui.instantiateImageCodec(data.buffer.asUint8List(
         data.offsetInBytes,

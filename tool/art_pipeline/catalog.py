@@ -233,6 +233,10 @@ CHARACTERS = [
          tagline='Graceful and elegant',
          look=dict(skin='#F0C8A6', blush='#E8938F', iris='#3A261B', brow='#251C1A', lip='#D46E80', eye_lift=3),
          hair=dict(dark='#1B171B', mid='#2E252A', light='#463A42', line='#0B080A', shine='#7C7078', tie='#E98DA4')),
+    dict(id='eva', name='Eva', style='eva_waves', accessories=['acc_headband_lilac', 'acc_earrings_heart'],
+         tagline='Sweet, dreamy and full of waves', painted=True,
+         look=dict(skin='#FEDDC0', blush='#F2A0A6', iris='#7A4A2B', brow='#6A4228', lip='#D97787'),
+         hair=dict(dark='#45240F', mid='#7C4822', light='#A9692F', line='#341B0C', shine='#D09A5E', tie='#CDB6F0')),
 ]
 
 _by_id = {i.id: i for i in ALL}

@@ -8,6 +8,7 @@ import json
 import multiprocessing as mp
 import os
 import shutil
+import subprocess
 import sys
 
 import numpy as np
@@ -18,7 +19,9 @@ import body as B  # noqa: E402
 import catalog as C  # noqa: E402
 import decor as D  # noqa: E402
 import faces as F  # noqa: E402
+import fit  # noqa: E402
 import hair as HR  # noqa: E402
+import painted as P  # noqa: E402
 from engine import H, Layer, W  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -73,6 +76,7 @@ def build_item(index):
     for key, label, hex_value in item.variants:
         layer = Layer(item.id)
         item.draw(layer, hex_value)
+        fit.apply(layer)
         if box is None:
             box = bbox_of(layer)
         path = os.path.join(folder, f'{item.id}__{key}.webp')
@@ -82,6 +86,7 @@ def build_item(index):
         for slot, fn in item.extra:
             extra = Layer(item.id + slot)
             fn(extra, hex_value)
+            fit.apply(extra)
             extra_box = bbox_of(extra)
             extra_path = os.path.join(folder, f'{item.id}__{key}__{slot}.webp')
             save_crop(extra, extra_box, extra_path)
@@ -110,6 +115,7 @@ def build_hair(style):
     for ch in C.CHARACTERS:
         back, front = Layer('hair-b-' + style), Layer('hair-f-' + style)
         HR.draw_hair(style, back, front, ch['hair'])
+        fit.apply(back), fit.apply(front)
         bb, fb = bbox_of(back), bbox_of(front)
         save_crop(back, bb, os.path.join(folder, f"{ch['id']}_back.webp"))
         save_crop(front, fb, os.path.join(folder, f"{ch['id']}_front.webp"))
@@ -129,20 +135,30 @@ def build_character(index):
     os.makedirs(folder, exist_ok=True)
     # The body takes its skin tone from the character's painted face.
     look = dict(ch['look'], id=ch['id'], skin=F.skin_of(ch['id']))
-    figure = Layer('figure')
-    B.draw_body(figure, look['skin'])
+    figure = P.body_layer(look['skin'])
     B.draw_face(figure, look)
-    top, bottom = Layer('base-top'), Layer('base-bottom')
-    B.draw_base_top(top)
-    B.draw_base_bottom(bottom)
+    top, bottom = P.eva_base_layers() if ch.get('painted') else (P.top_layer(), P.bottom_layer())
     layers = {}
     for name, layer in (('body', figure), ('base_top', top), ('base_bottom', bottom)):
         box = bbox_of(layer)
         path = os.path.join(folder, name + '.webp')
         save_crop(layer, box, path, 90)
         layers[name] = dict(assetPath=rel(path), **placement(box))
+    if not ch.get('painted'):
+        write_preview(ch, figure, top, bottom, folder)
+    source = Image.open(os.path.join(os.path.dirname(__file__), 'reference', ch['id'] + '_portrait.png'))
+    portrait = source.convert('RGBA').resize((320, 320), Image.LANCZOS)
+    portrait.save(os.path.join(folder, 'portrait.webp'), 'WEBP', quality=88, method=4)
+    return dict(id=ch['id'], name=ch['name'], order=index + 1, tagline=ch['tagline'], portraitPath=f'assets/characters/{ch["id"]}/portrait.webp',
+                previewPath=f'assets/characters/{ch["id"]}/preview.webp', defaultHairstyleId='hair_' + ch['style'],
+                defaultAccessoryIds=ch['accessories'], body=layers['body'], baseTop=dict(layerIndex=C.LAYER['base_top'], **layers['base_top']),
+                baseBottom=dict(layerIndex=C.LAYER['base_bottom'], **layers['base_bottom']), bodyLayerIndex=C.LAYER['body'])
+
+
+def write_preview(ch, figure, top, bottom, folder):
     back, front = Layer('hair-b-' + ch['style']), Layer('hair-f-' + ch['style'])
     HR.draw_hair(ch['style'], back, front, ch['hair'])
+    fit.apply(back), fit.apply(front)
     composed = Layer('c')
     composed.stamp(back)
     composed.stamp(figure)
@@ -153,18 +169,70 @@ def build_character(index):
         item = C._by_id[acc_id]
         acc = Layer(item.id)
         item.draw(acc, item.variants[0][2])
+        fit.apply(acc)
         composed.stamp(acc)
-    image = composed.to_image()
-    # Portraits are the supplied paintings, not script-drawn art.
-    source = Image.open(os.path.join(os.path.dirname(__file__), 'reference', ch['id'] + '_portrait.png'))
-    portrait = source.convert('RGBA').resize((320, 320), Image.LANCZOS)
-    portrait.save(os.path.join(folder, 'portrait.webp'), 'WEBP', quality=88, method=4)
-    preview = image.resize((512, 1024), Image.LANCZOS)
-    preview.save(os.path.join(folder, 'preview.webp'), 'WEBP', quality=88, method=4)
-    return dict(id=ch['id'], name=ch['name'], order=index + 1, tagline=ch['tagline'], portraitPath=f'assets/characters/{ch["id"]}/portrait.webp',
-                previewPath=f'assets/characters/{ch["id"]}/preview.webp', defaultHairstyleId='hair_' + ch['style'],
-                defaultAccessoryIds=ch['accessories'], body=layers['body'], baseTop=dict(layerIndex=C.LAYER['base_top'], **layers['base_top']),
-                baseBottom=dict(layerIndex=C.LAYER['base_bottom'], **layers['base_bottom']), bodyLayerIndex=C.LAYER['body'])
+    composed.to_image().resize((512, 1024), Image.LANCZOS).save(os.path.join(folder, 'preview.webp'), 'WEBP', quality=88, method=4)
+
+
+_placed = {}
+PAINTED_CACHE = os.path.join(os.path.dirname(__file__), '.cache', 'painted')
+FULL_CANVAS = dict(anchorX=0, anchorY=0, width=1, height=1)
+
+
+def painted_png(name):
+    return Image.open(os.path.join(PAINTED_CACHE, name + '.png')).convert('RGBA')
+
+
+def alpha_box(images):
+    canvas = Image.new('RGBA', images[0].size, (0, 0, 0, 0))
+    for image in images:
+        canvas.alpha_composite(image)
+    return canvas.getchannel('A').point(lambda v: 255 if v > 3 else 0).getbbox()
+
+
+def painted_item(id, name, layer, thumb, asset, images, subgroup=None, compatible=(), conflicts=(), extra=()):
+    os.makedirs(os.path.dirname(thumb), exist_ok=True)
+    save_thumb(images, alpha_box(images), thumb)
+    variant = dict(id='default', name='Original', swatch='#CDB6F0', assetPath=asset, thumbnailPath=rel(thumb), extraAssetPaths=[])
+    return dict(id=id, name=name, category='hair' if id.startswith('hair_') else 'accessories', subgroup=subgroup, assetPath=asset,
+                thumbnailPath=rel(thumb), layerIndex=layer, premium=False, compatibleCharacters=list(compatible), colorVariants=[variant],
+                conflictsWith=list(conflicts), extraLayers=list(extra), **FULL_CANVAS)
+
+
+def build_painted():
+    """Renders the code-painted layers, then makes their thumbnails and previews."""
+    # Flutter refuses to run if a folder listed in pubspec.yaml is missing.
+    os.makedirs(os.path.join(ASSETS, 'clothing', 'hairstyles', 'eva_waves'), exist_ok=True)
+    subprocess.run(['flutter', 'test', 'tool/painted_art/render_painted_test.dart'], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+    back, front = painted_png('eva_waves_back'), painted_png('eva_waves_front')
+    band, hearts = painted_png('headband_lilac'), painted_png('earrings_heart')
+    hair_folder = os.path.join(ASSETS, 'clothing', 'hairstyles', 'eva_waves')
+    accessories = os.path.join(ASSETS, 'clothing', 'accessories', 'thumbs')
+    earrings = [i.id for i in C.ALL if i.group == 'earrings']
+    head_top = [i.id for i in C.ALL if i.group == 'headwear']
+    items = [
+        painted_item('hair_eva_waves', 'Eva Long Waves', C.LAYER['front_hair'], os.path.join(hair_folder, 'thumb.webp'), 'painted://eva_waves/front',
+                     [back, front], compatible=['eva'],
+                     extra=[dict(assetPath='painted://eva_waves/back', layerIndex=C.LAYER['back_hair'], **FULL_CANVAS)]),
+        painted_item('acc_headband_lilac', 'Lilac Bow Headband', C.LAYER['hair_acc'], os.path.join(accessories, 'acc_headband_lilac.webp'),
+                     'painted://headband_lilac', [band], conflicts=head_top),
+        painted_item('acc_earrings_heart', 'Pink Heart Earrings', C.LAYER['hair_acc'], os.path.join(accessories, 'acc_earrings_heart.webp'),
+                     'painted://earrings_heart', [hearts], subgroup='jewellery', conflicts=earrings),
+    ]
+    for ch in C.CHARACTERS:
+        if not ch.get('painted'):
+            continue
+        folder = os.path.join(ASSETS, 'characters', ch['id'])
+        canvas = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        canvas.alpha_composite(back)
+        for name in ('body', 'base_bottom', 'base_top'):
+            layer = Image.open(os.path.join(folder, name + '.webp')).convert('RGBA')
+            placed = _placed[(ch['id'], name)]
+            canvas.alpha_composite(layer, (round(placed['anchorX'] * W), round(placed['anchorY'] * H)))
+        for image in (front, hearts, band):
+            canvas.alpha_composite(image)
+        canvas.resize((512, 1024), Image.LANCZOS).save(os.path.join(folder, 'preview.webp'), 'WEBP', quality=88, method=4)
+    return items
 
 
 def build_decor():
@@ -188,11 +256,15 @@ def main():
         shutil.rmtree(os.path.join(ASSETS, sub), ignore_errors=True)
     os.makedirs(os.path.join(ASSETS, 'data'), exist_ok=True)
     build_decor()
+    P.prepare()
     with mp.Pool(max(os.cpu_count() - 1, 2)) as pool:
         characters = pool.map(build_character, range(len(C.CHARACTERS)))
         items = pool.map(build_item, range(len(C.ALL)), chunksize=4)
         hair = pool.map(build_hair, list(HR.STYLES))
-    data = dict(canvas=dict(width=W, height=H), characters=characters, items=items + hair)
+    for character in characters:
+        for key, name in (('body', 'body'), ('baseTop', 'base_top'), ('baseBottom', 'base_bottom')):
+            _placed[(character['id'], name)] = character[key]
+    data = dict(canvas=dict(width=W, height=H), characters=characters, items=items + hair + build_painted())
     with open(os.path.join(ASSETS, 'data', 'catalog.json'), 'w') as fp:
         json.dump(data, fp, indent=1)
     print(f'Wrote {len(items)} items, {len(hair)} hairstyles, {len(characters)} characters')

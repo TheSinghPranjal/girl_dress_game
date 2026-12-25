@@ -2,6 +2,7 @@
 import math
 
 import faces
+import fit
 from engine import CX, INK, Layer, R, W, flip, mix, poly_mask, ribbon, rgb, spline, symmetric
 
 # Arm centreline on the viewer's right. Mirrored for the other arm.
@@ -47,38 +48,22 @@ def _arm(side):
     return polys if side > 0 else [flip(p) for p in polys]
 
 
-def draw_body(layer, skin):
-    """Paints a smooth, featureless doll figure. It is always covered by a garment layer."""
-    shadow = mix(skin, '#B9806A', 0.5)
-    line = mix(INK, skin, 0.22)
+def figure_mask():
+    """Silhouette of the proportions every garment was drawn against."""
     limbs = [_leg(1), _leg(-1), spline(FOOT, closed=True), flip(spline(FOOT, closed=True))] + _arm(1) + _arm(-1)
     for side in (1, -1):
         limbs.extend(_hand(side))
-    core = symmetric(spline(TORSO))
-    mask = poly_mask(limbs + [core])
-    layer.wash(mask, skin, shade=0.24, edge=0.05, bleed=0.012, line=0.95, line_color=line, volume=20, side=0.03)
-    # Knees, ankles and toes.
-    for side in (1, -1):
-        def s(pts):
-            return pts if side > 0 else flip(pts)
-        layer.pencil(s(R((52, 1462), (78, 1478), (104, 1464))), line, 1.8, 0.4)
-        layer.pencil(s(R((62, 1496), (80, 1506), (100, 1496))), line, 1.5, 0.28)
-        for i, dx in enumerate((72, 88, 104, 120, 134)):
-            layer.pencil(s(R((dx, 1974 - abs(i - 1) * 3), (dx + 2, 1992 - abs(i - 1) * 3))), line, 1.5, 0.5, curve=False)
-    # Soft contact shadows around the collar and under the chin.
-    return mask
+    return poly_mask(limbs + [symmetric(spline(TORSO))])
 
 
 def draw_face(layer, look):
     """Places the character's own painted face from the reference art."""
-    skin = look['skin']
-    line = mix(INK, skin, 0.15)
-    layer.soft(CX, 374, 52, 26, mix(skin, '#B9806A', 0.75), 0.6, clip=poly_mask([symmetric(spline(TORSO))]))
-    # Plain skin for the top of the head. Hair always covers its edge.
-    layer.fill([spline(SCALP + flip(SCALP)[::-1], closed=True)], skin, shade=0, edge=0, bleed=0, line=0)
-    faces.stamp_face(layer, look['id'])
-    layer.pencil(R((-34, 462), (-70, 468), (-112, 482)), line, 1.8, 0.4)
-    layer.pencil(R((34, 462), (70, 468), (112, 482)), line, 1.8, 0.4)
+    # Plain skin behind the face. Hair always covers its edge.
+    backing = Layer('head-backing')
+    backing.fill([spline(SCALP + flip(SCALP)[::-1], closed=True), R((-30, 262), (30, 262), (30, 340), (-30, 340))],
+                 look['skin'], shade=0, edge=0, bleed=0, line=0)
+    layer.stamp(fit.apply(backing))
+    faces.stamp_face(layer, look['id'], fit.PAINTED_SCALE, fit.painted_chin())
 
 
 def _eyes(layer, look):
@@ -127,35 +112,6 @@ def _lips(layer, look):
     layer.fill([spline(bottom, closed=True)], lip, shade=0.2, edge=0, bleed=0.02, line=0, volume=6)
     layer.pencil(R((-width - 3, 316), (-10, 325), (0, 324), (10, 325), (width + 3, 316)), '#7A3644', 2.2, 0.82, solid=True)
     layer.soft(CX + 3, 331, 7, 3, '#FFFFFF', 0.42)
-
-
-def draw_base_top(layer, color='#F6C5CE'):
-    """Modest, opaque neutral camisole covering the whole torso."""
-    body = spline(R((36, 546), (66, 512), (100, 500), (124, 560), (127, 640), (124, 700), (112, 770), (106, 836), (108, 866)))
-    poly = symmetric(body)
-    # Straps sit on the shoulders.
-    straps = []
-    for side in (1, -1):
-        pts = R((86, 520), (84, 480), (84, 450))
-        straps.append(ribbon(pts if side > 0 else flip(pts), [8, 7.5, 7]))
-    m = poly_mask([poly] + straps)
-    layer.wash(m, color, shade=0.25, edge=0.1, bleed=0.04, line=1.0, volume=30)
-    layer.pencil(R((-122, 860), (0, 866), (122, 860)), mix(INK, color, 0.25), 1.6, 0.5)
-    _bow(layer, CX, 566, 16, '#EFA4B7')
-    layer.pencil(R((-60, 690), (-54, 760), (-64, 840)), mix(INK, color, 0.45), 1.8, 0.28)
-    layer.pencil(R((60, 690), (54, 760), (64, 840)), mix(INK, color, 0.45), 1.8, 0.28)
-
-
-def draw_base_bottom(layer, color='#F6C5CE'):
-    """Matching opaque pink shorts."""
-    right = R((106, 838), (122, 922), (156, 1004), (170, 1080), (170, 1166))
-    inner = R((86, 1176), (12, 1166), (3, 1118))
-    pts = spline(right) + inner + flip(inner)[::-1] + flip(spline(right))[::-1]
-    m = poly_mask([pts])
-    layer.wash(m, color, shade=0.26, edge=0.1, bleed=0.04, line=1.0, volume=26)
-    layer.pencil(R((-110, 866), (0, 874), (110, 866)), mix(INK, color, 0.25), 1.7, 0.55)
-    layer.pencil([(CX, 880), (CX, 1100)], mix(INK, color, 0.45), 1.8, 0.4, curve=False)
-    _bow(layer, CX, 878, 11, '#EFA4B7')
 
 
 def _bow(layer, x, y, s, color):

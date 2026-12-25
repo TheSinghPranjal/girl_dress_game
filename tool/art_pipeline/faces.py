@@ -19,6 +19,7 @@ JAW_DEPTH = 88
 FACE_TOP = 192
 FADE = 26
 BROW_LINE = 150
+UPPER_WIDTH = .95
 
 
 def _flood(mask, seed):
@@ -54,6 +55,11 @@ def _solid_face(region, cx, chin):
         xs = np.nonzero(region[y])[0]
         if len(xs):
             spans[y] = (int(xs.min()), int(xs.max()))
+    # The jaw only widens going up, so a strand across the cheek leaves no gap.
+    widest = None
+    for y in sorted(spans, reverse=True):
+        widest = spans[y] if widest is None else (min(widest[0], spans[y][0]), max(widest[1], spans[y][1]))
+        spans[y] = widest
     for y, (x0, x1) in spans.items():
         solid[y, x0:x1 + 1] = True
     cheek = [spans[y] for y in spans if y < nose + 26]
@@ -61,7 +67,7 @@ def _solid_face(region, cx, chin):
     for y in range(max(chin - FACE_TOP, 0), nose):
         # Narrow above the brows, so painted temple hair is left behind.
         above_brows = min(max(chin - BROW_LINE - y, 0) / 26, 1)
-        reach = half * (1 - .3 * above_brows)
+        reach = half * UPPER_WIDTH * (1 - .3 * above_brows)
         solid[y, max(int(cx - reach), 0):min(int(cx + reach) + 1, w)] = True
     return solid
 
@@ -116,9 +122,17 @@ def load_face(character_id):
     return rgba, x, y, hex_skin
 
 
-def stamp_face(layer, character_id):
-    rgba, x, y, _ = load_face(character_id)
-    h, w, _ = rgba.shape
+def stamp_face(layer, character_id, scale, chin_y):
+    """Places the face on the figure, centred, with its chin on chin_y."""
+    rgba, _, y, _ = load_face(character_id)
+    ratio = scale / SCALE
+    channels = [Image.fromarray(rgba[..., i], 'F').resize((int(rgba.shape[1] * ratio), int(rgba.shape[0] * ratio)), Image.LANCZOS)
+                for i in range(4)]
+    centre = face_centre(character_id) * scale
+    chin = (CHIN_Y - y) * ratio
+    rgba = np.clip(np.dstack([np.asarray(c, dtype=np.float32) for c in channels]), 0, 1)
+    x = int(round(CX - centre))
+    y = int(round(chin_y - chin))
     if x < 0:
         rgba = rgba[:, -x:]
         x = 0
@@ -131,3 +145,11 @@ def stamp_face(layer, character_id):
 
 def skin_of(character_id):
     return load_face(character_id)[3]
+
+
+def face_centre(character_id):
+    """Horizontal centre of the face, in pixels of its head crop."""
+    source = Image.open(os.path.join(HERE, 'reference', f'{character_id}_head.png')).convert('RGB')
+    big = source.resize((int(source.width * SCALE), int(source.height * SCALE)), Image.LANCZOS)
+    big = big.filter(ImageFilter.UnsharpMask(radius=2.2, percent=70, threshold=2))
+    return _locate(np.asarray(big, dtype=np.float32))[1] / SCALE
