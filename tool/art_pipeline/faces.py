@@ -4,12 +4,13 @@ The face is kept pixel-faithful: it is only enlarged to the shared canvas and
 cut along its own jawline. Skin colour for the rest of the figure is sampled
 from the same painting so the body matches the face.
 """
+import functools
 import os
 
 import numpy as np
 from PIL import Image, ImageFilter
 
-from engine import CX, W
+from engine import CX
 
 HERE = os.path.dirname(__file__)
 SCALE = 2.4
@@ -97,6 +98,7 @@ def _locate(rgb):
     return skin, cx, chin, seed
 
 
+@functools.lru_cache(None)
 def load_face(character_id):
     """Returns (rgba array, canvas x, canvas y, skin hex) for one character."""
     source = Image.open(os.path.join(HERE, 'reference', f'{character_id}_head.png')).convert('RGB')
@@ -122,31 +124,11 @@ def load_face(character_id):
     return rgba, x, y, hex_skin
 
 
-def stamp_face(layer, character_id, scale, chin_y):
-    """Places the face on the figure, centred, with its chin on chin_y."""
-    rgba, _, y, _ = load_face(character_id)
-    ratio = scale / SCALE
-    channels = [Image.fromarray(rgba[..., i], 'F').resize((int(rgba.shape[1] * ratio), int(rgba.shape[0] * ratio)), Image.LANCZOS)
-                for i in range(4)]
-    centre = face_centre(character_id) * scale
-    chin = (CHIN_Y - y) * ratio
-    rgba = np.clip(np.dstack([np.asarray(c, dtype=np.float32) for c in channels]), 0, 1)
-    x = int(round(CX - centre))
-    y = int(round(chin_y - chin))
-    if x < 0:
-        rgba = rgba[:, -x:]
-        x = 0
-    if y < 0:
-        rgba = rgba[-y:]
-        y = 0
-    rgba = rgba[:, :W - x]
-    layer._over(x, y, rgba[..., :3], rgba[..., 3])
-
-
 def skin_of(character_id):
     return load_face(character_id)[3]
 
 
+@functools.lru_cache(None)
 def face_centre(character_id):
     """Horizontal centre of the face, in pixels of its head crop."""
     source = Image.open(os.path.join(HERE, 'reference', f'{character_id}_head.png')).convert('RGB')

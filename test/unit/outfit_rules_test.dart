@@ -21,9 +21,12 @@ void main() {
     start = Outfit.initial(catalog.character('mia'));
   });
 
-  test('catalogue loads six characters in order with enough items', () {
+  test('catalogue loads eleven characters in order with enough items', () {
     expect(catalog.characters.map((c) => c.name),
-        ['Mia', 'Emma', 'Lily', 'Sofia', 'Ava', 'Eva']);
+        [
+          'Mia', 'Emma', 'Lily', 'Sofia', 'Ava', 'Eva', //
+          'Zara', 'Ruby', 'Aria', 'Chloe', 'Nina',
+        ]);
     final counts = {
       for (final c in WardrobeCategory.values) c: catalog.itemsFor(c, 'mia').length,
     };

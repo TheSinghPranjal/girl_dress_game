@@ -19,9 +19,9 @@
    "body": {
     "assetPath": "assets/characters/mia/body.webp",
     "anchorX": 0.21191,
-    "anchorY": 0.04248,
+    "anchorY": 0.04102,
     "width": 0.60059,
-    "height": 0.94141
+    "height": 0.94287
    },
    "baseTop": {
     "layerIndex": 41,
@@ -55,9 +55,9 @@
    "body": {
     "assetPath": "assets/characters/emma/body.webp",
     "anchorX": 0.21191,
-    "anchorY": 0.04248,
+    "anchorY": 0.04102,
     "width": 0.60059,
-    "height": 0.94141
+    "height": 0.94287
    },
    "baseTop": {
     "layerIndex": 41,
@@ -92,9 +92,9 @@
    "body": {
     "assetPath": "assets/characters/lily/body.webp",
     "anchorX": 0.21191,
-    "anchorY": 0.04248,
+    "anchorY": 0.04102,
     "width": 0.60059,
-    "height": 0.94141
+    "height": 0.94287
    },
    "baseTop": {
     "layerIndex": 41,
@@ -128,9 +128,9 @@
    "body": {
     "assetPath": "assets/characters/sofia/body.webp",
     "anchorX": 0.21191,
-    "anchorY": 0.04248,
+    "anchorY": 0.04102,
     "width": 0.60059,
-    "height": 0.94141
+    "height": 0.94287
    },
    "baseTop": {
     "layerIndex": 41,
@@ -165,9 +165,9 @@
    "body": {
     "assetPath": "assets/characters/ava/body.webp",
     "anchorX": 0.21191,
-    "anchorY": 0.04248,
+    "anchorY": 0.04102,
     "width": 0.60059,
-    "height": 0.94141
+    "height": 0.94287
    },
    "baseTop": {
     "layerIndex": 41,
@@ -202,9 +202,9 @@
    "body": {
     "assetPath": "assets/characters/eva/body.webp",
     "anchorX": 0.21191,
-    "anchorY": 0.04248,
+    "anchorY": 0.04102,
     "width": 0.60059,
-    "height": 0.94141
+    "height": 0.94287
    },
    "baseTop": {
     "layerIndex": 41,
@@ -221,6 +221,187 @@
     "anchorY": 0.38281,
     "width": 0.3623,
     "height": 0.11572
+   },
+   "bodyLayerIndex": 30
+  },
+  {
+   "id": "zara",
+   "name": "Zara",
+   "order": 7,
+   "tagline": "Bold, bright and full of rhythm",
+   "portraitPath": "assets/characters/zara/portrait.webp",
+   "previewPath": "assets/characters/zara/preview.webp",
+   "defaultHairstyleId": "hair_curly",
+   "defaultAccessoryIds": [
+    "acc_earrings_hoops"
+   ],
+   "body": {
+    "assetPath": "assets/characters/zara/body.webp",
+    "anchorX": 0.21191,
+    "anchorY": 0.04102,
+    "width": 0.60059,
+    "height": 0.94287
+   },
+   "baseTop": {
+    "layerIndex": 41,
+    "assetPath": "assets/characters/zara/base_top.webp",
+    "anchorX": 0.37305,
+    "anchorY": 0.19043,
+    "width": 0.26465,
+    "height": 0.13428
+   },
+   "baseBottom": {
+    "layerIndex": 40,
+    "assetPath": "assets/characters/zara/base_bottom.webp",
+    "anchorX": 0.33008,
+    "anchorY": 0.38281,
+    "width": 0.3584,
+    "height": 0.1167
+   },
+   "bodyLayerIndex": 30
+  },
+  {
+   "id": "ruby",
+   "name": "Ruby",
+   "order": 8,
+   "tagline": "Freckled, fiery and fearless",
+   "portraitPath": "assets/characters/ruby/portrait.webp",
+   "previewPath": "assets/characters/ruby/preview.webp",
+   "defaultHairstyleId": "hair_long_wavy",
+   "defaultAccessoryIds": [
+    "acc_clip_flower_pink"
+   ],
+   "body": {
+    "assetPath": "assets/characters/ruby/body.webp",
+    "anchorX": 0.21191,
+    "anchorY": 0.04102,
+    "width": 0.60059,
+    "height": 0.94287
+   },
+   "baseTop": {
+    "layerIndex": 41,
+    "assetPath": "assets/characters/ruby/base_top.webp",
+    "anchorX": 0.37305,
+    "anchorY": 0.19043,
+    "width": 0.26465,
+    "height": 0.13428
+   },
+   "baseBottom": {
+    "layerIndex": 40,
+    "assetPath": "assets/characters/ruby/base_bottom.webp",
+    "anchorX": 0.33008,
+    "anchorY": 0.38281,
+    "width": 0.3584,
+    "height": 0.1167
+   },
+   "bodyLayerIndex": 30
+  },
+  {
+   "id": "aria",
+   "name": "Aria",
+   "order": 9,
+   "tagline": "Calm, confident and classy",
+   "portraitPath": "assets/characters/aria/portrait.webp",
+   "previewPath": "assets/characters/aria/preview.webp",
+   "defaultHairstyleId": "hair_long_straight",
+   "defaultAccessoryIds": [
+    "acc_necklace_layered",
+    "acc_earrings_gold"
+   ],
+   "body": {
+    "assetPath": "assets/characters/aria/body.webp",
+    "anchorX": 0.21191,
+    "anchorY": 0.04102,
+    "width": 0.60059,
+    "height": 0.94287
+   },
+   "baseTop": {
+    "layerIndex": 41,
+    "assetPath": "assets/characters/aria/base_top.webp",
+    "anchorX": 0.37305,
+    "anchorY": 0.19043,
+    "width": 0.26465,
+    "height": 0.13428
+   },
+   "baseBottom": {
+    "layerIndex": 40,
+    "assetPath": "assets/characters/aria/base_bottom.webp",
+    "anchorX": 0.33008,
+    "anchorY": 0.38281,
+    "width": 0.3584,
+    "height": 0.1167
+   },
+   "bodyLayerIndex": 30
+  },
+  {
+   "id": "chloe",
+   "name": "Chloe",
+   "order": 10,
+   "tagline": "Dreamy with snowy blonde waves",
+   "portraitPath": "assets/characters/chloe/portrait.webp",
+   "previewPath": "assets/characters/chloe/preview.webp",
+   "defaultHairstyleId": "hair_half_up",
+   "defaultAccessoryIds": [
+    "acc_earrings_drops"
+   ],
+   "body": {
+    "assetPath": "assets/characters/chloe/body.webp",
+    "anchorX": 0.21191,
+    "anchorY": 0.04102,
+    "width": 0.60059,
+    "height": 0.94287
+   },
+   "baseTop": {
+    "layerIndex": 41,
+    "assetPath": "assets/characters/chloe/base_top.webp",
+    "anchorX": 0.37305,
+    "anchorY": 0.19043,
+    "width": 0.26465,
+    "height": 0.13428
+   },
+   "baseBottom": {
+    "layerIndex": 40,
+    "assetPath": "assets/characters/chloe/base_bottom.webp",
+    "anchorX": 0.33008,
+    "anchorY": 0.38281,
+    "width": 0.3584,
+    "height": 0.1167
+   },
+   "bodyLayerIndex": 30
+  },
+  {
+   "id": "nina",
+   "name": "Nina",
+   "order": 11,
+   "tagline": "Playful with a candy-pink bob",
+   "portraitPath": "assets/characters/nina/portrait.webp",
+   "previewPath": "assets/characters/nina/preview.webp",
+   "defaultHairstyleId": "hair_short_bob",
+   "defaultAccessoryIds": [
+    "acc_clip_star"
+   ],
+   "body": {
+    "assetPath": "assets/characters/nina/body.webp",
+    "anchorX": 0.21191,
+    "anchorY": 0.04102,
+    "width": 0.60059,
+    "height": 0.94287
+   },
+   "baseTop": {
+    "layerIndex": 41,
+    "assetPath": "assets/characters/nina/base_top.webp",
+    "anchorX": 0.37305,
+    "anchorY": 0.19043,
+    "width": 0.26465,
+    "height": 0.13428
+   },
+   "baseBottom": {
+    "layerIndex": 40,
+    "assetPath": "assets/characters/nina/base_bottom.webp",
+    "anchorX": 0.33008,
+    "anchorY": 0.38281,
+    "width": 0.3584,
+    "height": 0.1167
    },
    "bodyLayerIndex": 30
   }
@@ -4840,16 +5021,16 @@
     {
      "assetPath": "assets/clothing/hairstyles/long_straight/{character}_back.webp",
      "layerIndex": 20,
-     "anchorX": 0.30957,
-     "anchorY": 0.02441,
-     "width": 0.37988,
-     "height": 0.39014
+     "anchorX": 0.30078,
+     "anchorY": 0.02686,
+     "width": 0.39453,
+     "height": 0.35205
     }
    ],
-   "anchorX": 0.33594,
-   "anchorY": 0.0166,
-   "width": 0.32812,
-   "height": 0.29395
+   "anchorX": 0.30859,
+   "anchorY": 0.01758,
+   "width": 0.36328,
+   "height": 0.1001
   },
   {
    "id": "hair_long_wavy",
@@ -4867,16 +5048,16 @@
     {
      "assetPath": "assets/clothing/hairstyles/long_wavy/{character}_back.webp",
      "layerIndex": 20,
-     "anchorX": 0.26953,
-     "anchorY": 0.02441,
-     "width": 0.46387,
-     "height": 0.39307
+     "anchorX": 0.22461,
+     "anchorY": 0.01758,
+     "width": 0.53516,
+     "height": 0.35059
     }
    ],
-   "anchorX": 0.30762,
-   "anchorY": 0.0166,
-   "width": 0.39746,
-   "height": 0.29736
+   "anchorX": 0.30859,
+   "anchorY": 0.01758,
+   "width": 0.36328,
+   "height": 0.1001
   },
   {
    "id": "hair_high_ponytail",
@@ -4894,16 +5075,16 @@
     {
      "assetPath": "assets/clothing/hairstyles/high_ponytail/{character}_back.webp",
      "layerIndex": 20,
-     "anchorX": 0.49512,
-     "anchorY": 0.01221,
-     "width": 0.22266,
-     "height": 0.2998
+     "anchorX": 0.38867,
+     "anchorY": 0.00635,
+     "width": 0.33789,
+     "height": 0.29688
     }
    ],
-   "anchorX": 0.37207,
-   "anchorY": 0.01416,
-   "width": 0.25586,
-   "height": 0.14795
+   "anchorX": 0.36035,
+   "anchorY": 0.01465,
+   "width": 0.26074,
+   "height": 0.09668
   },
   {
    "id": "hair_low_ponytail",
@@ -4921,16 +5102,16 @@
     {
      "assetPath": "assets/clothing/hairstyles/low_ponytail/{character}_back.webp",
      "layerIndex": 20,
-     "anchorX": 0.37012,
-     "anchorY": 0.06934,
-     "width": 0.25977,
-     "height": 0.1167
+     "anchorX": 0.38867,
+     "anchorY": 0.02686,
+     "width": 0.23242,
+     "height": 0.13818
     }
    ],
-   "anchorX": 0.37207,
-   "anchorY": 0.0166,
-   "width": 0.30859,
-   "height": 0.3252
+   "anchorX": 0.36035,
+   "anchorY": 0.01758,
+   "width": 0.31152,
+   "height": 0.32031
   },
   {
    "id": "hair_double_ponytail",
@@ -4948,16 +5129,16 @@
     {
      "assetPath": "assets/clothing/hairstyles/double_ponytail/{character}_back.webp",
      "layerIndex": 20,
-     "anchorX": 0.37012,
-     "anchorY": 0.06934,
-     "width": 0.25977,
-     "height": 0.11279
+     "anchorX": 0.37695,
+     "anchorY": 0.02686,
+     "width": 0.24707,
+     "height": 0.13818
     }
    ],
-   "anchorX": 0.3125,
-   "anchorY": 0.0166,
-   "width": 0.38672,
-   "height": 0.30371
+   "anchorX": 0.30273,
+   "anchorY": 0.01758,
+   "width": 0.39551,
+   "height": 0.29834
   },
   {
    "id": "hair_braided",
@@ -4975,16 +5156,16 @@
     {
      "assetPath": "assets/clothing/hairstyles/braided/{character}_back.webp",
      "layerIndex": 20,
-     "anchorX": 0.37012,
-     "anchorY": 0.06934,
-     "width": 0.25977,
-     "height": 0.11279
+     "anchorX": 0.38867,
+     "anchorY": 0.02686,
+     "width": 0.23242,
+     "height": 0.13818
     }
    ],
-   "anchorX": 0.37207,
-   "anchorY": 0.0166,
-   "width": 0.27539,
-   "height": 0.4126
+   "anchorX": 0.36035,
+   "anchorY": 0.01758,
+   "width": 0.2959,
+   "height": 0.36035
   },
   {
    "id": "hair_messy_bun",
@@ -5002,16 +5183,16 @@
     {
      "assetPath": "assets/clothing/hairstyles/messy_bun/{character}_back.webp",
      "layerIndex": 20,
-     "anchorX": 0.0,
+     "anchorX": 0.38867,
      "anchorY": 0.0,
-     "width": 0.00098,
-     "height": 0.00049
+     "width": 0.22363,
+     "height": 0.16504
     }
    ],
-   "anchorX": 0.37207,
-   "anchorY": 0.0,
-   "width": 0.25586,
-   "height": 0.16211
+   "anchorX": 0.36035,
+   "anchorY": 0.01758,
+   "width": 0.26562,
+   "height": 0.1499
   },
   {
    "id": "hair_high_bun",
@@ -5029,16 +5210,16 @@
     {
      "assetPath": "assets/clothing/hairstyles/high_bun/{character}_back.webp",
      "layerIndex": 20,
-     "anchorX": 0.0,
+     "anchorX": 0.38867,
      "anchorY": 0.0,
-     "width": 0.00098,
-     "height": 0.00049
+     "width": 0.22363,
+     "height": 0.16504
     }
    ],
-   "anchorX": 0.37207,
-   "anchorY": 0.0,
-   "width": 0.25586,
-   "height": 0.14502
+   "anchorX": 0.36035,
+   "anchorY": 0.01758,
+   "width": 0.26074,
+   "height": 0.09375
   },
   {
    "id": "hair_short_bob",
@@ -5056,16 +5237,16 @@
     {
      "assetPath": "assets/clothing/hairstyles/short_bob/{character}_back.webp",
      "layerIndex": 20,
-     "anchorX": 0.32812,
-     "anchorY": 0.02441,
-     "width": 0.34375,
-     "height": 0.16895
+     "anchorX": 0.27832,
+     "anchorY": 0.00635,
+     "width": 0.41504,
+     "height": 0.17041
     }
    ],
-   "anchorX": 0.33691,
-   "anchorY": 0.0166,
-   "width": 0.32617,
-   "height": 0.17578
+   "anchorX": 0.29102,
+   "anchorY": 0.00635,
+   "width": 0.39551,
+   "height": 0.11133
   },
   {
    "id": "hair_shoulder_wavy",
@@ -5083,16 +5264,16 @@
     {
      "assetPath": "assets/clothing/hairstyles/shoulder_wavy/{character}_back.webp",
      "layerIndex": 20,
-     "anchorX": 0.29883,
-     "anchorY": 0.02441,
-     "width": 0.40137,
-     "height": 0.26025
+     "anchorX": 0.22656,
+     "anchorY": 0.01758,
+     "width": 0.52637,
+     "height": 0.26855
     }
    ],
-   "anchorX": 0.31543,
-   "anchorY": 0.0166,
-   "width": 0.36426,
-   "height": 0.25928
+   "anchorX": 0.30859,
+   "anchorY": 0.01758,
+   "width": 0.36328,
+   "height": 0.1001
   },
   {
    "id": "hair_half_up",
@@ -5110,16 +5291,16 @@
     {
      "assetPath": "assets/clothing/hairstyles/half_up/{character}_back.webp",
      "layerIndex": 20,
-     "anchorX": 0.2793,
-     "anchorY": 0.02441,
-     "width": 0.45605,
-     "height": 0.39258
+     "anchorX": 0.22461,
+     "anchorY": 0.01758,
+     "width": 0.53516,
+     "height": 0.35059
     }
    ],
-   "anchorX": 0.30957,
-   "anchorY": 0.0083,
-   "width": 0.39844,
-   "height": 0.30664
+   "anchorX": 0.30859,
+   "anchorY": 0.00586,
+   "width": 0.36328,
+   "height": 0.11182
   },
   {
    "id": "hair_curly",
@@ -5137,16 +5318,16 @@
     {
      "assetPath": "assets/clothing/hairstyles/curly/{character}_back.webp",
      "layerIndex": 20,
-     "anchorX": 0.25781,
-     "anchorY": 0.01709,
-     "width": 0.4873,
-     "height": 0.28906
+     "anchorX": 0.27051,
+     "anchorY": 0.05029,
+     "width": 0.45996,
+     "height": 0.1875
     }
    ],
-   "anchorX": 0.29102,
-   "anchorY": 0.01123,
-   "width": 0.41992,
-   "height": 0.28857
+   "anchorX": 0.30859,
+   "anchorY": 0.01758,
+   "width": 0.36328,
+   "height": 0.1001
   },
   {
    "id": "hair_eva_waves",

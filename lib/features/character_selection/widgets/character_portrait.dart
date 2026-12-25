@@ -95,3 +95,48 @@ class CharacterPortrait extends StatelessWidget {
     );
   }
 }
+
+/// Scrolls its child into view when it is, or becomes, the selected one.
+class RevealWhenSelected extends StatefulWidget {
+  const RevealWhenSelected({
+    super.key,
+    required this.selected,
+    required this.child,
+  });
+
+  final bool selected;
+  final Widget child;
+
+  @override
+  State<RevealWhenSelected> createState() => _RevealWhenSelectedState();
+}
+
+class _RevealWhenSelectedState extends State<RevealWhenSelected> {
+  @override
+  void initState() {
+    super.initState();
+    if (widget.selected) _reveal(Duration.zero);
+  }
+
+  @override
+  void didUpdateWidget(RevealWhenSelected old) {
+    super.didUpdateWidget(old);
+    if (widget.selected && !old.selected) {
+      _reveal(const Duration(milliseconds: 260));
+    }
+  }
+
+  void _reveal(Duration duration) =>
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        Scrollable.ensureVisible(
+          context,
+          alignment: .5,
+          duration: duration,
+          curve: Curves.easeOut,
+        );
+      });
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}

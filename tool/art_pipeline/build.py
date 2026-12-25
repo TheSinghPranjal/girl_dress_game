@@ -2,6 +2,7 @@
 """Regenerates every illustration and assets/data/catalog.json.
 
 Run from the repository root:  python3 tool/art_pipeline/build.py
+Add --figures to redraw only the faces, bodies and hairstyles.
 Art is deterministic: the same recipe always produces the same file.
 """
 import json
@@ -15,13 +16,11 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(__file__))
-import body as B  # noqa: E402
 import catalog as C  # noqa: E402
 import decor as D  # noqa: E402
-import faces as F  # noqa: E402
 import fit  # noqa: E402
-import hair as HR  # noqa: E402
 import painted as P  # noqa: E402
+import painted_hair as PH  # noqa: E402
 from engine import H, Layer, W  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -113,9 +112,7 @@ def build_hair(style):
     os.makedirs(folder, exist_ok=True)
     meta = None
     for ch in C.CHARACTERS:
-        back, front = Layer('hair-b-' + style), Layer('hair-f-' + style)
-        HR.draw_hair(style, back, front, ch['hair'])
-        fit.apply(back), fit.apply(front)
+        back, front = PH.hair_layers(style, ch['id'])
         bb, fb = bbox_of(back), bbox_of(front)
         save_crop(back, bb, os.path.join(folder, f"{ch['id']}_back.webp"))
         save_crop(front, fb, os.path.join(folder, f"{ch['id']}_front.webp"))
@@ -123,7 +120,7 @@ def build_hair(style):
         save_thumb([back.to_image(), front.to_image()], box, os.path.join(folder, f"{ch['id']}_thumb.webp"))
         meta = meta or dict(front=placement(fb), back=placement(bb))
     prefix = f'assets/clothing/hairstyles/{style}/{{character}}'
-    return dict(id=f'hair_{style}', name=HR.STYLES[style], category='hair', subgroup=None, assetPath=f'{prefix}_front.webp',
+    return dict(id=f'hair_{style}', name=PH.STYLES[style], category='hair', subgroup=None, assetPath=f'{prefix}_front.webp',
                 thumbnailPath=f'{prefix}_thumb.webp', layerIndex=C.LAYER['front_hair'], premium=style in ('braided', 'messy_bun'),
                 compatibleCharacters=[], colorVariants=[], conflictsWith=[],
                 extraLayers=[dict(assetPath=f'{prefix}_back.webp', layerIndex=C.LAYER['back_hair'], **meta['back'])], **meta['front'])
@@ -134,9 +131,8 @@ def build_character(index):
     folder = os.path.join(ASSETS, 'characters', ch['id'])
     os.makedirs(folder, exist_ok=True)
     # The body takes its skin tone from the character's painted face.
-    look = dict(ch['look'], id=ch['id'], skin=F.skin_of(ch['id']))
-    figure = P.body_layer(look['skin'])
-    B.draw_face(figure, look)
+    figure = P.body_layer(PH.skin_of(ch['id']))
+    PH.stamp_head(figure, ch['id'])
     top, bottom = P.eva_base_layers() if ch.get('painted') else (P.top_layer(), P.bottom_layer())
     layers = {}
     for name, layer in (('body', figure), ('base_top', top), ('base_bottom', bottom)):
@@ -146,8 +142,9 @@ def build_character(index):
         layers[name] = dict(assetPath=rel(path), **placement(box))
     if not ch.get('painted'):
         write_preview(ch, figure, top, bottom, folder)
-    source = Image.open(os.path.join(os.path.dirname(__file__), 'reference', ch['id'] + '_portrait.png'))
-    portrait = source.convert('RGBA').resize((320, 320), Image.LANCZOS)
+    painting = os.path.join(os.path.dirname(__file__), 'reference', ch['id'] + '_portrait.png')
+    portrait = Image.open(painting).convert('RGBA') if os.path.exists(painting) else drawn_portrait(folder)
+    portrait = portrait.resize((320, 320), Image.LANCZOS)
     portrait.save(os.path.join(folder, 'portrait.webp'), 'WEBP', quality=88, method=4)
     return dict(id=ch['id'], name=ch['name'], order=index + 1, tagline=ch['tagline'], portraitPath=f'assets/characters/{ch["id"]}/portrait.webp',
                 previewPath=f'assets/characters/{ch["id"]}/preview.webp', defaultHairstyleId='hair_' + ch['style'],
@@ -155,10 +152,16 @@ def build_character(index):
                 baseBottom=dict(layerIndex=C.LAYER['base_bottom'], **layers['base_bottom']), bodyLayerIndex=C.LAYER['body'])
 
 
+def drawn_portrait(folder):
+    """Head and shoulders from the preview, for girls without a painted portrait."""
+    preview = Image.open(os.path.join(folder, 'preview.webp')).convert('RGBA').crop((126, 2, 386, 262))
+    portrait = Image.new('RGBA', preview.size, (251, 232, 219, 255))
+    portrait.alpha_composite(preview)
+    return portrait
+
+
 def write_preview(ch, figure, top, bottom, folder):
-    back, front = Layer('hair-b-' + ch['style']), Layer('hair-f-' + ch['style'])
-    HR.draw_hair(ch['style'], back, front, ch['hair'])
-    fit.apply(back), fit.apply(front)
+    back, front = PH.hair_layers(ch['style'], ch['id'])
     composed = Layer('c')
     composed.stamp(back)
     composed.stamp(figure)
@@ -251,7 +254,34 @@ def build_decor():
     banner.to_image().crop(bbox_of(banner, 4)).save(os.path.join(out, 'banner.webp'), 'WEBP', quality=86, alpha_quality=90, method=4)
 
 
+def rebuild_figures():
+    """Redraws only the bodies, faces and hairstyles, leaving the wardrobe alone."""
+    path = os.path.join(ASSETS, 'data', 'catalog.json')
+    with open(path) as fp:
+        data = json.load(fp)
+    with mp.Pool(max(os.cpu_count() - 1, 2)) as pool:
+        figures = pool.map_async(build_character, range(len(C.CHARACTERS)), chunksize=1)
+        hair = pool.map(build_hair, list(PH.STYLES), chunksize=1)
+        characters = figures.get()
+    remember_placements(characters)
+    fresh = {item['id']: item for item in hair + build_painted()}
+    data['characters'] = characters
+    data['items'] = [fresh.get(item['id'], item) for item in data['items']]
+    with open(path, 'w') as fp:
+        json.dump(data, fp, indent=1)
+    print(f'Redrew {len(characters)} characters and {len(hair)} hairstyles')
+
+
+def remember_placements(characters):
+    for character in characters:
+        for key, name in (('body', 'body'), ('baseTop', 'base_top'), ('baseBottom', 'base_bottom')):
+            _placed[(character['id'], name)] = character[key]
+
+
 def main():
+    if '--figures' in sys.argv:
+        rebuild_figures()
+        return
     for sub in ('characters', 'clothing'):
         shutil.rmtree(os.path.join(ASSETS, sub), ignore_errors=True)
     os.makedirs(os.path.join(ASSETS, 'data'), exist_ok=True)
@@ -260,10 +290,8 @@ def main():
     with mp.Pool(max(os.cpu_count() - 1, 2)) as pool:
         characters = pool.map(build_character, range(len(C.CHARACTERS)))
         items = pool.map(build_item, range(len(C.ALL)), chunksize=4)
-        hair = pool.map(build_hair, list(HR.STYLES))
-    for character in characters:
-        for key, name in (('body', 'body'), ('baseTop', 'base_top'), ('baseBottom', 'base_bottom')):
-            _placed[(character['id'], name)] = character[key]
+        hair = pool.map(build_hair, list(PH.STYLES))
+    remember_placements(characters)
     data = dict(canvas=dict(width=W, height=H), characters=characters, items=items + hair + build_painted())
     with open(os.path.join(ASSETS, 'data', 'catalog.json'), 'w') as fp:
         json.dump(data, fp, indent=1)

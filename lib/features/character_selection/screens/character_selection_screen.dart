@@ -55,20 +55,25 @@ class CharacterSelectionScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 12),
               Padding(
-                padding: const EdgeInsets.fromLTRB(28, 0, 12, 0),
-                child: FittedBox(
+                padding: const EdgeInsets.fromLTRB(28, 0, 0, 0),
+                child: SingleChildScrollView(
+                  key: const Key('pick_strip'),
+                  scrollDirection: Axis.horizontal,
                   child: Row(
                     children: [
                       for (final character in catalog.characters)
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 4),
-                          child: CharacterPortrait(
-                            key: Key('pick_${character.id}'),
-                            character: character,
+                          child: RevealWhenSelected(
                             selected: character.id == selected.id,
-                            onTap: () => ref
-                                .read(selectedCharacterIdProvider.notifier)
-                                .select(character.id),
+                            child: CharacterPortrait(
+                              key: Key('pick_${character.id}'),
+                              character: character,
+                              selected: character.id == selected.id,
+                              onTap: () => ref
+                                  .read(selectedCharacterIdProvider.notifier)
+                                  .select(character.id),
+                            ),
                           ),
                         ),
                     ],

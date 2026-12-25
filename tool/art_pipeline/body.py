@@ -1,8 +1,6 @@
 """Shared figure template. Every character uses exactly these proportions."""
 import math
 
-import faces
-import fit
 from engine import CX, INK, Layer, R, W, flip, mix, poly_mask, ribbon, rgb, spline, symmetric
 
 # Arm centreline on the viewer's right. Mirrored for the other arm.
@@ -54,16 +52,6 @@ def figure_mask():
     for side in (1, -1):
         limbs.extend(_hand(side))
     return poly_mask(limbs + [symmetric(spline(TORSO))])
-
-
-def draw_face(layer, look):
-    """Places the character's own painted face from the reference art."""
-    # Plain skin behind the face. Hair always covers its edge.
-    backing = Layer('head-backing')
-    backing.fill([spline(SCALP + flip(SCALP)[::-1], closed=True), R((-30, 262), (30, 262), (30, 340), (-30, 340))],
-                 look['skin'], shade=0, edge=0, bleed=0, line=0)
-    layer.stamp(fit.apply(backing))
-    faces.stamp_face(layer, look['id'], fit.PAINTED_SCALE, fit.painted_chin())
 
 
 def _eyes(layer, look):

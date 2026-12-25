@@ -185,6 +185,9 @@ class DressingStage extends ConsumerWidget {
 class _PortraitStrip extends ConsumerWidget {
   const _PortraitStrip();
 
+  /// Portraits in view at once. The half shows that the strip scrolls.
+  static const _inView = 6.5;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final catalog = ref.watch(catalogProvider);
@@ -205,22 +208,30 @@ class _PortraitStrip extends ConsumerWidget {
       padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 2),
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final slot = constraints.maxHeight / catalog.characters.length;
+          final slot = constraints.maxHeight / _inView;
           final size = (slot / 1.28).clamp(30.0, constraints.maxWidth - 10);
-          return Column(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              for (final character in catalog.characters)
-                CharacterPortrait(
-                  key: Key('strip_${character.id}'),
-                  character: character,
-                  selected: character.id == selected,
-                  size: size,
-                  onTap: () => ref
-                      .read(selectedCharacterIdProvider.notifier)
-                      .select(character.id),
-                ),
-            ],
+          return SingleChildScrollView(
+            key: const Key('portrait_strip'),
+            child: Column(
+              children: [
+                for (final character in catalog.characters)
+                  Padding(
+                    padding: EdgeInsets.symmetric(vertical: size * .035),
+                    child: RevealWhenSelected(
+                      selected: character.id == selected,
+                      child: CharacterPortrait(
+                        key: Key('strip_${character.id}'),
+                        character: character,
+                        selected: character.id == selected,
+                        size: size,
+                        onTap: () => ref
+                            .read(selectedCharacterIdProvider.notifier)
+                            .select(character.id),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
           );
         },
       ),

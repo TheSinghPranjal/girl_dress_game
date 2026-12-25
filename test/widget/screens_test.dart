@@ -88,7 +88,27 @@ void main() {
     expect(find.text('Dress Sofia'), findsOneWidget);
   });
 
+  testWidgets('the last character can be scrolled to and picked', (tester) async {
+    final c = await launch(tester, route: Routes.characters, size: compactPhone);
+    await tester.ensureVisible(find.byKey(const Key('pick_nina')));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('pick_nina')));
+    await settle(tester);
+    expect(c.read(selectedCharacterIdProvider), 'nina');
+    expect(find.text('Dress Nina'), findsOneWidget);
+  });
+
   group('Dressing room', () {
+    testWidgets('the strip scrolls to a character further down', (tester) async {
+      final c = await launch(tester, route: Routes.dress, size: compactPhone);
+      await tester.ensureVisible(find.byKey(const Key('strip_nina')));
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('strip_nina')));
+      await settle(tester);
+      expect(c.read(selectedCharacterIdProvider), 'nina');
+      expect(tester.takeException(), isNull);
+    });
+
     for (final size in [compactPhone, phone, tablet]) {
       testWidgets('lays out without overflow at $size', (tester) async {
         await launch(tester, route: Routes.dress, size: size);

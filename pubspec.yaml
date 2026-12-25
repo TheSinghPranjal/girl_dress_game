@@ -70,12 +70,17 @@ flutter:
   uses-material-design: true
   assets:
     - assets/backgrounds/
+    - assets/characters/aria/
     - assets/characters/ava/
+    - assets/characters/chloe/
     - assets/characters/emma/
     - assets/characters/eva/
     - assets/characters/lily/
     - assets/characters/mia/
+    - assets/characters/nina/
+    - assets/characters/ruby/
     - assets/characters/sofia/
+    - assets/characters/zara/
     - assets/clothing/accessories/
     - assets/clothing/accessories/thumbs/
     - assets/clothing/bottoms/

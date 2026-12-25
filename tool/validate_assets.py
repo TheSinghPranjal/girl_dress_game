@@ -17,6 +17,7 @@ ITEM_FIELDS = ('id', 'name', 'category', 'assetPath', 'thumbnailPath', 'layerInd
 FORMATS = {'WEBP', 'PNG'}
 CATEGORY_MINIMUM = dict(tops=20, bottoms=20, dresses=20, jackets=10, shoes=10)
 THUMB_SIZE = (240, 240)
+CHARACTERS = ['mia', 'emma', 'lily', 'sofia', 'ava', 'eva', 'zara', 'ruby', 'aria', 'chloe', 'nina']
 errors = []
 checked = 0
 
@@ -55,8 +56,8 @@ def main():
         data = json.load(handle)
     canvas = (data['canvas']['width'], data['canvas']['height'])
     characters = data['characters']
-    if [c['id'] for c in characters] != ['mia', 'emma', 'lily', 'sofia', 'ava', 'eva']:
-        fail('characters: expected mia, emma, lily, sofia, ava, eva in order')
+    if [c['id'] for c in characters] != CHARACTERS:
+        fail(f"characters: expected {', '.join(CHARACTERS)} in order")
     item_ids = [i.get('id') for i in data['items']]
     for duplicate in sorted({i for i in item_ids if item_ids.count(i) > 1}):
         fail(f'duplicate item id: {duplicate}')

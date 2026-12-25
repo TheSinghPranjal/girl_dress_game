@@ -237,6 +237,11 @@ CHARACTERS = [
          tagline='Sweet, dreamy and full of waves', painted=True,
          look=dict(skin='#FEDDC0', blush='#F2A0A6', iris='#7A4A2B', brow='#6A4228', lip='#D97787'),
          hair=dict(dark='#45240F', mid='#7C4822', light='#A9692F', line='#341B0C', shine='#D09A5E', tie='#CDB6F0')),
+    dict(id='zara', name='Zara', style='curly', accessories=['acc_earrings_hoops'], tagline='Bold, bright and full of rhythm'),
+    dict(id='ruby', name='Ruby', style='long_wavy', accessories=['acc_clip_flower_pink'], tagline='Freckled, fiery and fearless'),
+    dict(id='aria', name='Aria', style='long_straight', accessories=['acc_necklace_layered', 'acc_earrings_gold'], tagline='Calm, confident and classy'),
+    dict(id='chloe', name='Chloe', style='half_up', accessories=['acc_earrings_drops'], tagline='Dreamy with snowy blonde waves'),
+    dict(id='nina', name='Nina', style='short_bob', accessories=['acc_clip_star'], tagline='Playful with a candy-pink bob'),
 ]
 
 _by_id = {i.id: i for i in ALL}
