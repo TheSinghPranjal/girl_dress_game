@@ -625,10 +625,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.3125,
+   "anchorX": 0.31836,
    "anchorY": 0.1875,
-   "width": 0.38965,
-   "height": 0.12891
+   "width": 0.37695,
+   "height": 0.13086
   },
   {
    "id": "top_pink_heart_tee",
@@ -668,10 +668,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.3125,
+   "anchorX": 0.31836,
    "anchorY": 0.1875,
-   "width": 0.38965,
-   "height": 0.12891
+   "width": 0.37695,
+   "height": 0.13086
   },
   {
    "id": "top_lavender_hoodie",
@@ -719,9 +719,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.22559,
+   "anchorX": 0.22266,
    "anchorY": 0.15625,
-   "width": 0.57227,
+   "width": 0.57812,
    "height": 0.2998
   },
   {
@@ -762,10 +762,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.31445,
+   "anchorX": 0.32031,
    "anchorY": 0.18457,
-   "width": 0.38574,
-   "height": 0.13672
+   "width": 0.37305,
+   "height": 0.14307
   },
   {
    "id": "top_blue_puff_blouse",
@@ -805,10 +805,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.31445,
+   "anchorX": 0.32031,
    "anchorY": 0.18457,
-   "width": 0.38574,
-   "height": 0.13232
+   "width": 0.37305,
+   "height": 0.13477
   },
   {
    "id": "top_white_tied_shirt",
@@ -848,10 +848,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.3125,
+   "anchorX": 0.31836,
    "anchorY": 0.18213,
-   "width": 0.38965,
-   "height": 0.17432
+   "width": 0.37695,
+   "height": 0.18115
   },
   {
    "id": "top_lavender_ruffle_crop",
@@ -899,10 +899,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.34473,
-   "anchorY": 0.25537,
-   "width": 0.32617,
-   "height": 0.06348
+   "anchorX": 0.35059,
+   "anchorY": 0.23242,
+   "width": 0.31348,
+   "height": 0.09033
   },
   {
    "id": "top_pink_knit_sweater",
@@ -958,9 +958,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.22559,
+   "anchorX": 0.22266,
    "anchorY": 0.1875,
-   "width": 0.57227,
+   "width": 0.57812,
    "height": 0.26855
   },
   {
@@ -1001,9 +1001,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.22559,
+   "anchorX": 0.22266,
    "anchorY": 0.1875,
-   "width": 0.57227,
+   "width": 0.57812,
    "height": 0.26855
   },
   {
@@ -1028,9 +1028,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.22559,
+   "anchorX": 0.22266,
    "anchorY": 0.18213,
-   "width": 0.57227,
+   "width": 0.57812,
    "height": 0.27393
   },
   {
@@ -1071,9 +1071,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.22559,
+   "anchorX": 0.22266,
    "anchorY": 0.15625,
-   "width": 0.57227,
+   "width": 0.57812,
    "height": 0.2998
   },
   {
@@ -1114,9 +1114,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.22559,
+   "anchorX": 0.22266,
    "anchorY": 0.18848,
-   "width": 0.57227,
+   "width": 0.57812,
    "height": 0.26758
   },
   {
@@ -1141,10 +1141,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.2373,
+   "anchorX": 0.2334,
    "anchorY": 0.18213,
-   "width": 0.54883,
-   "height": 0.27295
+   "width": 0.55664,
+   "height": 0.27344
   },
   {
    "id": "top_black_graphic_tee",
@@ -1184,10 +1184,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.3125,
+   "anchorX": 0.31836,
    "anchorY": 0.1875,
-   "width": 0.38965,
-   "height": 0.12891
+   "width": 0.37695,
+   "height": 0.13086
   },
   {
    "id": "top_pink_off_shoulder",
@@ -1227,10 +1227,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.34375,
-   "anchorY": 0.2583,
-   "width": 0.32715,
-   "height": 0.06494
+   "anchorX": 0.35059,
+   "anchorY": 0.23438,
+   "width": 0.3125,
+   "height": 0.09619
   },
   {
    "id": "top_white_button_shirt",
@@ -1270,10 +1270,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.2373,
+   "anchorX": 0.2334,
    "anchorY": 0.18213,
-   "width": 0.54883,
-   "height": 0.27295
+   "width": 0.55664,
+   "height": 0.27344
   },
   {
    "id": "top_blue_tied_shirt",
@@ -1313,10 +1313,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.3125,
+   "anchorX": 0.31836,
    "anchorY": 0.18213,
-   "width": 0.38965,
-   "height": 0.17432
+   "width": 0.37695,
+   "height": 0.18115
   },
   {
    "id": "top_yellow_floral_blouse",
@@ -1348,10 +1348,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.31445,
+   "anchorX": 0.32031,
    "anchorY": 0.18457,
-   "width": 0.38574,
-   "height": 0.13916
+   "width": 0.37305,
+   "height": 0.14746
   },
   {
    "id": "top_pink_varsity",
@@ -1391,9 +1391,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.22559,
+   "anchorX": 0.22266,
    "anchorY": 0.18848,
-   "width": 0.57227,
+   "width": 0.57812,
    "height": 0.26758
   },
   {
@@ -1434,10 +1434,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.22461,
+   "anchorX": 0.22266,
    "anchorY": 0.1875,
-   "width": 0.57422,
-   "height": 0.26172
+   "width": 0.57812,
+   "height": 0.2627
   },
   {
    "id": "top_lilac_stripe_tee",
@@ -1477,10 +1477,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.3125,
+   "anchorX": 0.31836,
    "anchorY": 0.1875,
-   "width": 0.38965,
-   "height": 0.12891
+   "width": 0.37695,
+   "height": 0.13086
   },
   {
    "id": "bottom_blue_wide_jeans",
@@ -1528,10 +1528,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.24219,
-   "anchorY": 0.32227,
-   "width": 0.54004,
-   "height": 0.62598
+   "anchorX": 0.16992,
+   "anchorY": 0.33154,
+   "width": 0.56836,
+   "height": 0.6167
   },
   {
    "id": "bottom_white_cargo",
@@ -1571,10 +1571,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.2666,
-   "anchorY": 0.32227,
-   "width": 0.49121,
-   "height": 0.62305
+   "anchorX": 0.19336,
+   "anchorY": 0.33154,
+   "width": 0.53223,
+   "height": 0.61377
   },
   {
    "id": "bottom_pink_cargo",
@@ -1614,10 +1614,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.2666,
-   "anchorY": 0.32227,
-   "width": 0.49121,
-   "height": 0.62305
+   "anchorX": 0.19336,
+   "anchorY": 0.33154,
+   "width": 0.53223,
+   "height": 0.61377
   },
   {
    "id": "bottom_denim_shorts",
@@ -1657,10 +1657,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.31445,
-   "anchorY": 0.32227,
-   "width": 0.38672,
-   "height": 0.18945
+   "anchorX": 0.31543,
+   "anchorY": 0.33154,
+   "width": 0.38086,
+   "height": 0.18018
   },
   {
    "id": "bottom_beige_pleated_skirt",
@@ -1700,10 +1700,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.26953,
-   "anchorY": 0.32227,
-   "width": 0.48242,
-   "height": 0.27832
+   "anchorX": 0.25781,
+   "anchorY": 0.33154,
+   "width": 0.50293,
+   "height": 0.26904
   },
   {
    "id": "bottom_black_wide_jeans",
@@ -1735,10 +1735,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.24219,
-   "anchorY": 0.32227,
-   "width": 0.54004,
-   "height": 0.62598
+   "anchorX": 0.16992,
+   "anchorY": 0.33154,
+   "width": 0.56836,
+   "height": 0.6167
   },
   {
    "id": "bottom_cream_trousers",
@@ -1778,10 +1778,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.27637,
-   "anchorY": 0.32227,
-   "width": 0.4375,
-   "height": 0.62109
+   "anchorX": 0.22461,
+   "anchorY": 0.33154,
+   "width": 0.48438,
+   "height": 0.61182
   },
   {
    "id": "bottom_blue_denim_skirt",
@@ -1813,10 +1813,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.21484,
-   "anchorY": 0.32227,
-   "width": 0.59473,
-   "height": 0.36719
+   "anchorX": 0.20215,
+   "anchorY": 0.33154,
+   "width": 0.61719,
+   "height": 0.35791
   },
   {
    "id": "bottom_pink_plaid_skirt",
@@ -1848,10 +1848,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.27637,
-   "anchorY": 0.32227,
-   "width": 0.46973,
-   "height": 0.22559
+   "anchorX": 0.26562,
+   "anchorY": 0.33154,
+   "width": 0.4873,
+   "height": 0.21631
   },
   {
    "id": "bottom_black_cargo",
@@ -1891,10 +1891,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.28613,
-   "anchorY": 0.32227,
-   "width": 0.42383,
-   "height": 0.60205
+   "anchorX": 0.25,
+   "anchorY": 0.33154,
+   "width": 0.46484,
+   "height": 0.59277
   },
   {
    "id": "bottom_lavender_trousers",
@@ -1934,10 +1934,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.27637,
-   "anchorY": 0.32227,
-   "width": 0.4375,
-   "height": 0.62109
+   "anchorX": 0.22461,
+   "anchorY": 0.33154,
+   "width": 0.48438,
+   "height": 0.61182
   },
   {
    "id": "bottom_beige_shorts",
@@ -1977,10 +1977,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.31836,
-   "anchorY": 0.32227,
-   "width": 0.37793,
-   "height": 0.1958
+   "anchorX": 0.3125,
+   "anchorY": 0.33154,
+   "width": 0.38477,
+   "height": 0.18457
   },
   {
    "id": "bottom_white_wide_jeans",
@@ -2012,10 +2012,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.24219,
-   "anchorY": 0.32227,
-   "width": 0.54004,
-   "height": 0.62598
+   "anchorX": 0.16992,
+   "anchorY": 0.33154,
+   "width": 0.56836,
+   "height": 0.6167
   },
   {
    "id": "bottom_pink_mini_skirt",
@@ -2055,10 +2055,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.29004,
-   "anchorY": 0.32227,
-   "width": 0.43945,
-   "height": 0.19873
+   "anchorX": 0.2832,
+   "anchorY": 0.33154,
+   "width": 0.4502,
+   "height": 0.18945
   },
   {
    "id": "bottom_blue_straight_jeans",
@@ -2106,10 +2106,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.28809,
-   "anchorY": 0.32227,
-   "width": 0.41113,
-   "height": 0.61133
+   "anchorX": 0.25781,
+   "anchorY": 0.33154,
+   "width": 0.44238,
+   "height": 0.60205
   },
   {
    "id": "bottom_grey_joggers",
@@ -2149,10 +2149,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.28906,
-   "anchorY": 0.32227,
-   "width": 0.40918,
-   "height": 0.60205
+   "anchorX": 0.26074,
+   "anchorY": 0.33154,
+   "width": 0.43945,
+   "height": 0.59277
   },
   {
    "id": "bottom_floral_skirt",
@@ -2192,10 +2192,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.20215,
-   "anchorY": 0.32227,
-   "width": 0.62109,
-   "height": 0.40137
+   "anchorX": 0.18945,
+   "anchorY": 0.33154,
+   "width": 0.64453,
+   "height": 0.39209
   },
   {
    "id": "bottom_cream_cargo",
@@ -2227,10 +2227,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.2666,
-   "anchorY": 0.32227,
-   "width": 0.49121,
-   "height": 0.62305
+   "anchorX": 0.19336,
+   "anchorY": 0.33154,
+   "width": 0.53223,
+   "height": 0.61377
   },
   {
    "id": "bottom_embroidered_shorts",
@@ -2262,10 +2262,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.31934,
-   "anchorY": 0.32227,
-   "width": 0.375,
-   "height": 0.17969
+   "anchorX": 0.31543,
+   "anchorY": 0.33154,
+   "width": 0.38086,
+   "height": 0.16846
   },
   {
    "id": "bottom_tennis_skirt",
@@ -2305,10 +2305,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.28223,
-   "anchorY": 0.32227,
-   "width": 0.45508,
-   "height": 0.19141
+   "anchorX": 0.27344,
+   "anchorY": 0.33154,
+   "width": 0.4707,
+   "height": 0.18213
   },
   {
    "id": "bottom_lilac_wide_cargo",
@@ -2340,10 +2340,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.24805,
-   "anchorY": 0.32227,
-   "width": 0.52832,
-   "height": 0.62305
+   "anchorX": 0.17578,
+   "anchorY": 0.33154,
+   "width": 0.55957,
+   "height": 0.61377
   },
   {
    "id": "dress_pink_summer",
@@ -2383,10 +2383,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.2207,
-   "anchorY": 0.18652,
-   "width": 0.58301,
-   "height": 0.4502
+   "anchorX": 0.20801,
+   "anchorY": 0.18896,
+   "width": 0.60547,
+   "height": 0.44775
   },
   {
    "id": "dress_floral_cottagecore",
@@ -2418,9 +2418,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.17578,
+   "anchorX": 0.16211,
    "anchorY": 0.18457,
-   "width": 0.6748,
+   "width": 0.70117,
    "height": 0.61035
   },
   {
@@ -2453,10 +2453,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.21094,
-   "anchorY": 0.18652,
-   "width": 0.60254,
-   "height": 0.41846
+   "anchorX": 0.19824,
+   "anchorY": 0.18896,
+   "width": 0.625,
+   "height": 0.41602
   },
   {
    "id": "dress_blue_denim",
@@ -2480,9 +2480,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.25,
+   "anchorX": 0.2373,
    "anchorY": 0.18213,
-   "width": 0.52344,
+   "width": 0.54395,
    "height": 0.44385
   },
   {
@@ -2515,10 +2515,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.21094,
-   "anchorY": 0.18652,
-   "width": 0.60254,
-   "height": 0.47461
+   "anchorX": 0.19824,
+   "anchorY": 0.18896,
+   "width": 0.625,
+   "height": 0.47217
   },
   {
    "id": "dress_white_lace",
@@ -2550,10 +2550,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.20703,
-   "anchorY": 0.19092,
-   "width": 0.6123,
-   "height": 0.5083
+   "anchorX": 0.19434,
+   "anchorY": 0.18896,
+   "width": 0.63379,
+   "height": 0.51025
   },
   {
    "id": "dress_pink_princess",
@@ -2593,9 +2593,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.08789,
+   "anchorX": 0.07324,
    "anchorY": 0.18457,
-   "width": 0.85059,
+   "width": 0.88574,
    "height": 0.78955
   },
   {
@@ -2636,10 +2636,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.24023,
-   "anchorY": 0.18652,
-   "width": 0.54395,
-   "height": 0.77979
+   "anchorX": 0.22754,
+   "anchorY": 0.18896,
+   "width": 0.56543,
+   "height": 0.77734
   },
   {
    "id": "dress_purple_casual",
@@ -2679,9 +2679,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.27734,
+   "anchorX": 0.26758,
    "anchorY": 0.1875,
-   "width": 0.46582,
+   "width": 0.4834,
    "height": 0.396
   },
   {
@@ -2714,9 +2714,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.20117,
+   "anchorX": 0.18848,
    "anchorY": 0.18457,
-   "width": 0.62305,
+   "width": 0.64648,
    "height": 0.54443
   },
   {
@@ -2749,9 +2749,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.2207,
+   "anchorX": 0.20801,
    "anchorY": 0.18457,
-   "width": 0.58398,
+   "width": 0.60547,
    "height": 0.46289
   },
   {
@@ -2792,10 +2792,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.2207,
-   "anchorY": 0.18652,
-   "width": 0.58301,
-   "height": 0.43945
+   "anchorX": 0.20801,
+   "anchorY": 0.18896,
+   "width": 0.60547,
+   "height": 0.43701
   },
   {
    "id": "dress_blue_floral",
@@ -2827,9 +2827,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.20117,
+   "anchorX": 0.18848,
    "anchorY": 0.18848,
-   "width": 0.62305,
+   "width": 0.64648,
    "height": 0.54053
   },
   {
@@ -2862,10 +2862,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.26074,
-   "anchorY": 0.18652,
-   "width": 0.50195,
-   "height": 0.38672
+   "anchorX": 0.24805,
+   "anchorY": 0.18896,
+   "width": 0.52246,
+   "height": 0.38428
   },
   {
    "id": "dress_cream_vintage",
@@ -2897,9 +2897,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.18164,
+   "anchorX": 0.16895,
    "anchorY": 0.18213,
-   "width": 0.66309,
+   "width": 0.68848,
    "height": 0.68359
   },
   {
@@ -2932,10 +2932,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.19141,
-   "anchorY": 0.25635,
-   "width": 0.6416,
-   "height": 0.43213
+   "anchorX": 0.17871,
+   "anchorY": 0.2334,
+   "width": 0.66602,
+   "height": 0.45508
   },
   {
    "id": "dress_yellow_sun",
@@ -2975,10 +2975,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.19141,
-   "anchorY": 0.18652,
-   "width": 0.6416,
-   "height": 0.50195
+   "anchorX": 0.17871,
+   "anchorY": 0.18896,
+   "width": 0.66602,
+   "height": 0.49951
   },
   {
    "id": "dress_rose_print",
@@ -3010,9 +3010,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.18164,
+   "anchorX": 0.16797,
    "anchorY": 0.18896,
-   "width": 0.66211,
+   "width": 0.6875,
    "height": 0.58105
   },
   {
@@ -3045,10 +3045,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.23047,
-   "anchorY": 0.18652,
-   "width": 0.56348,
-   "height": 0.4502
+   "anchorX": 0.21777,
+   "anchorY": 0.18896,
+   "width": 0.58496,
+   "height": 0.44775
   },
   {
    "id": "dress_pink_layered",
@@ -3080,10 +3080,10 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.13281,
-   "anchorY": 0.18652,
-   "width": 0.75977,
-   "height": 0.63818
+   "anchorX": 0.11914,
+   "anchorY": 0.18896,
+   "width": 0.79004,
+   "height": 0.63574
   },
   {
    "id": "jacket_blue_denim",
@@ -3123,9 +3123,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.22559,
+   "anchorX": 0.22266,
    "anchorY": 0.18066,
-   "width": 0.57227,
+   "width": 0.57812,
    "height": 0.27539
   },
   {
@@ -3166,9 +3166,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.22559,
+   "anchorX": 0.22266,
    "anchorY": 0.18408,
-   "width": 0.57227,
+   "width": 0.57812,
    "height": 0.27197
   },
   {
@@ -3209,9 +3209,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.22559,
+   "anchorX": 0.22266,
    "anchorY": 0.18408,
-   "width": 0.57227,
+   "width": 0.57812,
    "height": 0.27197
   },
   {
@@ -3244,9 +3244,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.22559,
+   "anchorX": 0.22266,
    "anchorY": 0.18408,
-   "width": 0.57227,
+   "width": 0.57812,
    "height": 0.27197
   },
   {
@@ -3287,9 +3287,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.22559,
+   "anchorX": 0.22266,
    "anchorY": 0.18066,
-   "width": 0.57227,
+   "width": 0.57812,
    "height": 0.27539
   },
   {
@@ -3322,9 +3322,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.22559,
+   "anchorX": 0.22266,
    "anchorY": 0.18066,
-   "width": 0.57227,
+   "width": 0.57812,
    "height": 0.27539
   },
   {
@@ -3365,9 +3365,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.22559,
+   "anchorX": 0.22266,
    "anchorY": 0.18408,
-   "width": 0.57227,
+   "width": 0.57812,
    "height": 0.27197
   },
   {
@@ -3400,9 +3400,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.22559,
+   "anchorX": 0.22266,
    "anchorY": 0.18066,
-   "width": 0.57227,
+   "width": 0.57812,
    "height": 0.27539
   },
   {
@@ -3435,9 +3435,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.22559,
+   "anchorX": 0.22266,
    "anchorY": 0.18066,
-   "width": 0.57227,
+   "width": 0.57812,
    "height": 0.27539
   },
   {
@@ -3470,9 +3470,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.22559,
+   "anchorX": 0.22266,
    "anchorY": 0.18408,
-   "width": 0.57227,
+   "width": 0.57812,
    "height": 0.27197
   },
   {
@@ -3513,9 +3513,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.29004,
+   "anchorX": 0.26953,
    "anchorY": 0.90088,
-   "width": 0.36328,
+   "width": 0.37012,
    "height": 0.09277
   },
   {
@@ -3556,9 +3556,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.29004,
+   "anchorX": 0.26953,
    "anchorY": 0.90088,
-   "width": 0.36328,
+   "width": 0.37012,
    "height": 0.09277
   },
   {
@@ -3591,9 +3591,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.29297,
+   "anchorX": 0.26074,
    "anchorY": 0.75195,
-   "width": 0.36719,
+   "width": 0.38867,
    "height": 0.2417
   },
   {
@@ -3626,9 +3626,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.29297,
+   "anchorX": 0.26074,
    "anchorY": 0.75195,
-   "width": 0.36719,
+   "width": 0.38867,
    "height": 0.2417
   },
   {
@@ -3661,9 +3661,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.2959,
+   "anchorX": 0.27051,
    "anchorY": 0.90674,
-   "width": 0.34863,
+   "width": 0.36914,
    "height": 0.08252
   },
   {
@@ -3696,9 +3696,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.2959,
+   "anchorX": 0.27051,
    "anchorY": 0.90674,
-   "width": 0.34863,
+   "width": 0.36914,
    "height": 0.08252
   },
   {
@@ -3739,9 +3739,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.29297,
+   "anchorX": 0.28223,
    "anchorY": 0.94336,
-   "width": 0.3418,
+   "width": 0.3457,
    "height": 0.04102
   },
   {
@@ -3774,9 +3774,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.29395,
+   "anchorX": 0.2666,
    "anchorY": 0.92773,
-   "width": 0.35547,
+   "width": 0.37695,
    "height": 0.06201
   },
   {
@@ -3817,9 +3817,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.29492,
+   "anchorX": 0.29004,
    "anchorY": 0.93066,
-   "width": 0.32812,
+   "width": 0.3291,
    "height": 0.06934
   },
   {
@@ -3860,9 +3860,9 @@
    ],
    "conflictsWith": [],
    "extraLayers": [],
-   "anchorX": 0.29004,
+   "anchorX": 0.26953,
    "anchorY": 0.90088,
-   "width": 0.36328,
+   "width": 0.37012,
    "height": 0.09277
   },
   {

@@ -73,9 +73,9 @@ def _b(id, name, draw, variants, premium=False):
     return Item(id, name, 'bottoms', draw, variants, premium, LAYER['bottoms'])
 
 
-WIDE = dict(hem=1930, hem_out=268, hem_in=86)
-CARGO = dict(hem=1924, hem_out=244, hem_in=78, cargo=True)
-STRAIGHT = dict(hem=1900, hem_out=172, hem_in=64)
+WIDE = dict(hem=1930, hem_out=268, hem_in=46)
+CARGO = dict(hem=1924, hem_out=244, hem_in=48, cargo=True)
+STRAIGHT = dict(hem=1900, hem_out=172, hem_in=54)
 BOTTOMS = [
     _b('bottom_blue_wide_jeans', 'Blue Wide-Leg Jeans', P(G.pants, pattern=denim(), **WIDE), JEANS),
     _b('bottom_white_cargo', 'White Cargo Pants', P(G.pants, **CARGO), v('white', 'cream', 'lavender')),
@@ -83,21 +83,21 @@ BOTTOMS = [
     _b('bottom_denim_shorts', 'Denim Shorts', P(G.shorts, pattern=denim(), frayed=True), [JEANS[0], JEANS[1], ('white', 'White', '#FBF7F0')]),
     _b('bottom_beige_pleated_skirt', 'Beige Pleated Skirt', P(G.skirt, hem=1360, half=240, pleats=12), v('beige', 'pink', 'sage')),
     _b('bottom_black_wide_jeans', 'Black Wide-Leg Jeans', P(G.pants, pattern=denim(), **WIDE), v('black', 'grey'), True),
-    _b('bottom_cream_trousers', 'Cream Trousers', P(G.pants, hem=1920, hem_out=212, hem_in=72), v('cream', 'beige', 'white')),
+    _b('bottom_cream_trousers', 'Cream Trousers', P(G.pants, hem=1920, hem_out=212, hem_in=50), v('cream', 'beige', 'white')),
     _b('bottom_blue_denim_skirt', 'Blue Denim Skirt', P(G.skirt, pattern=denim(), hem=1510, half=296, buttons_front=True), JEANS[:2]),
     _b('bottom_pink_plaid_skirt', 'Pink Plaid Skirt', P(G.skirt, pattern=plaid('#F7A8BA', '#FFFFFF'), hem=1260, half=232, pleats=12), v('white', 'pink'), True),
-    _b('bottom_black_cargo', 'Black Cargo Pants', P(G.pants, jogger=True, hem=1880, hem_out=184, hem_in=70, cargo=True, drawstring=True), v('black', 'grey', 'sage'), True),
-    _b('bottom_lavender_trousers', 'Lavender Trousers', P(G.pants, hem=1920, hem_out=212, hem_in=72), v('lavender', 'pink', 'blue')),
+    _b('bottom_black_cargo', 'Black Cargo Pants', P(G.pants, jogger=True, hem=1880, hem_out=184, hem_in=54, cargo=True, drawstring=True), v('black', 'grey', 'sage'), True),
+    _b('bottom_lavender_trousers', 'Lavender Trousers', P(G.pants, hem=1920, hem_out=212, hem_in=50), v('lavender', 'pink', 'blue')),
     _b('bottom_beige_shorts', 'Beige Shorts', P(G.shorts, hem=1220), v('beige', 'cream', 'sage')),
     _b('bottom_white_wide_jeans', 'White Wide-Leg Jeans', P(G.pants, **WIDE), v('white', 'cream')),
     _b('bottom_pink_mini_skirt', 'Pink Mini Skirt', P(G.skirt, hem=1210, half=214, pleats=8), v('pink', 'lavender', 'white')),
     _b('bottom_blue_straight_jeans', 'Blue Straight Jeans', P(G.pants, pattern=denim(), **STRAIGHT), JEANS),
-    _b('bottom_grey_joggers', 'Grey Joggers', P(G.pants, jogger=True, hem=1880, hem_out=168, hem_in=70, drawstring=True), v('grey', 'pink', 'lavender')),
+    _b('bottom_grey_joggers', 'Grey Joggers', P(G.pants, jogger=True, hem=1880, hem_out=168, hem_in=54, drawstring=True), v('grey', 'pink', 'lavender')),
     _b('bottom_floral_skirt', 'Floral Skirt', P(G.skirt, pattern=F_PINK, hem=1560, half=310, tier=True), v('cream', 'white', 'blue')),
     _b('bottom_cream_cargo', 'Cream Cargo Trousers', P(G.pants, **CARGO), v('cream', 'beige'), True),
     _b('bottom_embroidered_shorts', 'Embroidered Denim Shorts', P(G.shorts, pattern=denim(), embroidered=True), JEANS[:2], True),
     _b('bottom_tennis_skirt', 'Pleated Tennis Skirt', P(G.skirt, hem=1200, half=224, pleats=14, zig=True), v('white', 'pink', 'blue')),
-    _b('bottom_lilac_wide_cargo', 'Lilac Wide Cargo Pants', P(G.pants, hem=1924, hem_out=262, hem_in=84, cargo=True), v('lavender', 'blue')),
+    _b('bottom_lilac_wide_cargo', 'Lilac Wide Cargo Pants', P(G.pants, hem=1924, hem_out=262, hem_in=46, cargo=True), v('lavender', 'blue')),
 ]
 
 

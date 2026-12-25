@@ -2,7 +2,8 @@
 """Regenerates every illustration and assets/data/catalog.json.
 
 Run from the repository root:  python3 tool/art_pipeline/build.py
-Add --figures to redraw only the faces, bodies and hairstyles.
+Add --figures to redraw only the faces, bodies and hairstyles, or --clothes for
+only the clothes and shoes (name categories to narrow it: --clothes bottoms).
 Art is deterministic: the same recipe always produces the same file.
 """
 import functools
@@ -22,6 +23,7 @@ import decor as D  # noqa: E402
 import fit  # noqa: E402
 import painted as P  # noqa: E402
 import painted_hair as PH  # noqa: E402
+import tailor  # noqa: E402
 from engine import H, Layer, W  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -67,6 +69,15 @@ def union(a, b):
     return (min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3]))
 
 
+def fit_item(item, layer):
+    if item.category == 'accessories':
+        return fit.apply(layer)
+    options = getattr(item.draw, 'keywords', {})
+    drawn_by = getattr(item.draw, 'func', item.draw)
+    puffed = options.get('sleeve', 'puff' if drawn_by is C.G.blouse_top else '') == 'puff'
+    return tailor.apply(layer, item.category, item.id, puffed)
+
+
 def build_item(index):
     item = C.ALL[index]
     folder = os.path.join(ASSETS, 'clothing', CATEGORY_DIR[item.category])
@@ -76,7 +87,7 @@ def build_item(index):
     for key, label, hex_value in item.variants:
         layer = Layer(item.id)
         item.draw(layer, hex_value)
-        fit.apply(layer)
+        fit_item(item, layer)
         if box is None:
             box = bbox_of(layer)
         path = os.path.join(folder, f'{item.id}__{key}.webp')
@@ -311,6 +322,23 @@ def rebuild_figures():
     print(f'Redrew {len(characters)} characters and {len(hair)} hairstyles')
 
 
+def rebuild_clothes():
+    """Redraws only the clothes and shoes."""
+    path = os.path.join(ASSETS, 'data', 'catalog.json')
+    with open(path) as fp:
+        data = json.load(fp)
+    kinds = ('tops', 'bottoms', 'dresses', 'jackets', 'shoes')
+    kinds = [k for k in kinds if k in sys.argv] or kinds
+    chosen = [i for i, item in enumerate(C.ALL) if item.category in kinds]
+    tailor.body()
+    with mp.Pool(max(os.cpu_count() - 1, 2)) as pool:
+        fresh = {item['id']: item for item in pool.map(build_item, chosen, chunksize=2)}
+    data['items'] = [fresh.get(item['id'], item) for item in data['items']]
+    with open(path, 'w') as fp:
+        json.dump(data, fp, indent=1)
+    print(f'Redrew {len(fresh)} clothes')
+
+
 def remember_placements(characters):
     for character in characters:
         for key, name in (('body', 'body'), ('baseTop', 'base_top'), ('baseBottom', 'base_bottom')):
@@ -318,8 +346,11 @@ def remember_placements(characters):
 
 
 def main():
-    if '--figures' in sys.argv:
-        rebuild_figures()
+    if '--figures' in sys.argv or '--clothes' in sys.argv:
+        if '--figures' in sys.argv:
+            rebuild_figures()
+        if '--clothes' in sys.argv:
+            rebuild_clothes()
         return
     for sub in ('characters', 'clothing'):
         shutil.rmtree(os.path.join(ASSETS, sub), ignore_errors=True)

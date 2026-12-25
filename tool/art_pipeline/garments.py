@@ -54,7 +54,7 @@ NECKS = {
     'scoop': [(82, 456), (72, 530), (40, 584), (0, 598)],
     'square': [(84, 456), (84, 556), (82, 568), (0, 570)],
     'v': [(74, 454), (46, 530), (0, 620)],
-    'sweet': [(84, 456), (86, 556), (46, 596), (14, 572), (0, 592)],
+    'sweet': [(84, 456), (86, 548), (46, 584), (0, 574)],
     'high': [(44, 420), (34, 436), (0, 442)],
     'boat': [(106, 462), (64, 486), (0, 498)],
 }
@@ -144,6 +144,13 @@ def sleeves_for(kind):
     }[kind]
 
 
+def shoulder_cap(ease):
+    """Top of a sleeve, following the body's shoulder instead of a square cut."""
+    lift = min(ease, 10)
+    return spline(R((84, 470), (112, 458), (172, 468 - lift * .7), (208 + ease * .6, 494 - lift * .5), (214 + ease, 545),
+                    (217 + ease, 600), (222 + ease, 650))) + R((140, 650), (100, 520))
+
+
 def add_sleeves(layer, c, kind, pattern=None, cuff=True, sleeve_color=None):
     spec = sleeves_for(kind)
     if not spec:
@@ -152,10 +159,13 @@ def add_sleeves(layer, c, kind, pattern=None, cuff=True, sleeve_color=None):
     col = sleeve_color or c
     polys = []
     for s in (1, -1):
-        poly = sleeve_poly(0.0, t1, ease, flare)
-        cap = circle(arm_at(0)[0][0] - 8, arm_at(0)[0][1] + 14, 42 + ease * .6 + puff)
+        poly = sleeve_poly(.1, t1, ease, flare)
+        cap = shoulder_cap(ease + flare * .5)
         polys.append(poly if s > 0 else flip(poly))
         polys.append(cap if s > 0 else flip(cap))
+        if puff:
+            puffed = circle(arm_at(0)[0][0] - 8, arm_at(0)[0][1] + 14, 42 + ease * .6 + puff)
+            polys.append(puffed if s > 0 else flip(puffed))
     m = poly_mask(polys)
     layer.wash(m, col, shade=.34, edge=.12, bleed=.05, pattern=pattern, line=1, line_color=line_color(col), volume=20, side=0)
     if cuff and kind != 'none':
@@ -191,7 +201,7 @@ def tee(layer, c, neck='crew', hem=880, ease=10, sleeve='short', pattern=None, g
     add_sleeves(layer, c, sleeve, pattern=pattern, cuff=True)
     layer.fill([torso_poly(neck, h, ease)], c, shade=.28, edge=.1, bleed=.05, pattern=pattern, line=1, line_color=line_color(c), volume=30)
     n = NECKS[neck]
-    layer.pencil(R(*[(a - 2, b + 13) for a, b in n]) if False else R(*[(-a, b + 12) for a, b in n[::-1]] + [(a, b + 12) for a, b in n[1:]]), line_color(c), 1.8, .55)
+    layer.pencil(R(*[(-a, b + 12) for a, b in n] + [(a, b + 12) for a, b in n[-2::-1]]), line_color(c), 1.8, .55)
     if graphic == 'flower':
         graphic_flower(layer, CX, 668, 42, '#F2A6B9')
     elif graphic == 'heart':
@@ -264,7 +274,7 @@ def sweater(layer, c, pattern=None, hem=880, neck='crew', ribbed=True):
     add_sleeves(layer, c, 'oversized', pattern=pattern)
     layer.fill([torso_poly(neck, hem, 28, 6)], c, shade=.28, edge=.1, bleed=.05, pattern=pattern, line=1, line_color=line_color(c), volume=34)
     n = NECKS[neck]
-    layer.pencil(R(*[(-a, b + 18) for a, b in n[::-1]] + [(a, b + 18) for a, b in n[1:]]), line_color(c), 2, .55)
+    layer.pencil(R(*[(-a, b + 18) for a, b in n] + [(a, b + 18) for a, b in n[-2::-1]]), line_color(c), 2, .55)
     if ribbed:
         for x in range(-150, 151, 22):
             layer.pencil([(CX + x, hem - 22), (CX + x, hem - 2)], line_color(c), 1.4, .42, curve=False)
@@ -313,12 +323,12 @@ def _waistband(layer, c, y, band=44, dx=None, ease=4):
     return y + band
 
 
-def pants(layer, c, pattern=None, waist=826, hem=1930, hem_out=270, hem_in=86, cargo=False, jogger=False, band=True, belt=False,
+def pants(layer, c, pattern=None, waist=826, hem=1930, hem_out=270, hem_in=48, cargo=False, jogger=False, band=True, belt=False,
           drawstring=False, thigh=8):
     outer = [(side(waist) + 4, waist), (side(930) + 10, 930), (side(1040) + 12, 1040), (side(1040) + thigh + 12, 1190)]
     mid_y = (1190 + hem) / 2
     outer += [((outer[-1][0] + hem_out) / 2 + 4, mid_y), (hem_out, hem)]
-    inner = [(hem_in, hem), ((hem_in + 16) / 2, mid_y), (4, 1134)]
+    inner = [(hem_in, hem), (hem_in * .5, mid_y), (1, 1134)]
     right = spline(R(*outer)) + R(*inner) + R((0, 1130), (0, waist))
     polys = [right, flip(right)]
     m = poly_mask(polys)
@@ -336,7 +346,7 @@ def pants(layer, c, pattern=None, waist=826, hem=1930, hem_out=270, hem_in=86, c
             layer.pencil([(CX, bottom + 6), (CX + 3, 1040)], line_color(c), 1.8, .6, curve=False)
             for s in (1, -1):
                 layer.pencil(_flip_if(R((50, bottom + 4), (102, bottom + 56), (side(940) + 6, bottom + 66)), s), line_color(c), 2, .55)
-                for dx in (66, 128):
+                for dx in (46, 82):
                     layer.pencil(_flip_if(R((dx, waist + 2), (dx, waist + 42)), s), line_color(c), 2.4, .55, curve=False)
     if cargo:
         for s in (1, -1):
@@ -359,7 +369,7 @@ def pants(layer, c, pattern=None, waist=826, hem=1930, hem_out=270, hem_in=86, c
 
 def shorts(layer, c, pattern=None, waist=826, hem=1190, frayed=False, embroidered=False):
     outer = [(side(waist) + 4, waist), (side(930) + 10, 930), (side(1040) + 12, 1040), (side(1040) + 18, hem)]
-    right = spline(R(*outer)) + R((30, hem + 6), (6, 1132), (0, 1130), (0, waist))
+    right = spline(R(*outer)) + R((11, hem + 2), (8, 1150), (1, 1130), (0, 1130), (0, waist))
     layer.fill([right, flip(right)], c, shade=.28, edge=.12, bleed=.05, pattern=pattern, line=1, line_color=line_color(c), volume=22, side=0)
     bottom = _waistband(layer, mix(c, '#FFFFFF', .05), waist)
     buttons(layer, CX, [waist + 24], 8, '#D9B98C')
@@ -368,10 +378,10 @@ def shorts(layer, c, pattern=None, waist=826, hem=1190, frayed=False, embroidere
         layer.pencil(_flip_if(R((50, bottom + 4), (106, bottom + 52), (side(940) + 8, bottom + 62)), s), line_color(c), 2, .55)
         if frayed:
             for i in range(26):
-                x = 34 + i * 6
+                x = 8 + i * 6.6
                 layer.pencil(_flip_if(R((x, hem), (x + (i % 3) - 1, hem + 12 + (i * 7) % 12)), s), '#FFF8F0', 2, .95, curve=False)
         else:
-            layer.pencil(_flip_if(R((32, hem - 12), (side(1040) + 16, hem - 12)), s), line_color(c), 1.6, .5, curve=False)
+            layer.pencil(_flip_if(R((6, hem - 10), (side(1040) + 16, hem - 12)), s), line_color(c), 1.6, .5, curve=False)
         if embroidered:
             for k in range(3):
                 graphic_flower(layer, CX + s * (82 + k * 22), 1080 + k * 24, 13, '#F2A6B9')
@@ -400,7 +410,9 @@ def skirt(layer, c, pattern=None, waist=826, hem=1300, half=250, pleats=0, butto
         for t in (-.6, -.2, .25, .62):
             layer.pencil([(CX + t * 120, waist + 90), (CX + t * half * .95, hem - 8)], mix(INK, c, .34), 2, .26)
     if tier:
-        wavy_hem(layer, CX - half + 8, CX + half - 8, (waist + hem) / 2 + 80, 26, 10, c, pattern, curve=12)
+        y = (waist + hem) / 2 + 80
+        width = float(np.interp(y, [p[1] for p in side_pts], [p[0] for p in side_pts])) + 10
+        wavy_hem(layer, CX - width, CX + width, y, 26, 10, c, pattern, curve=12)
     if band:
         _waistband(layer, mix(c, '#FFFFFF', .05), waist)
     if buttons_front:
@@ -410,7 +422,7 @@ def skirt(layer, c, pattern=None, waist=826, hem=1300, half=250, pleats=0, butto
 
 # ---- dresses ------------------------------------------------------------------
 
-def dress(layer, c, neck='sweet', sleeve='none', waist=834, hem=1540, half=320, pattern=None, straps=True, pleats=0, tier=0, ruffle_hem=False,
+def dress(layer, c, neck='sweet', sleeve='none', waist=834, hem=1540, half=320, pattern=None, pleats=0, tier=0, ruffle_hem=False,
           sash=None, bow=None, lace=False, collar=False, buttons_front=False, off=False):
     pts = [(side(waist) + 5, waist), (side(940) + 14, 940), (side(1060) + 24, 1060)]
     if hem > 1320:
@@ -438,10 +450,6 @@ def dress(layer, c, neck='sweet', sleeve='none', waist=834, hem=1540, half=320, 
         add_sleeves(layer, c, sleeve, pattern=pattern)
         polys = [torso_poly(neck, waist + 12, 4)]
         layer.fill(polys, c, shade=.26, edge=.1, bleed=.05, pattern=pattern, line=1, line_color=line_color(c), volume=28)
-        if straps and sleeve == 'none':
-            for s in (1, -1):
-                strap = R((82, 500), (84, 476), (84, 448))
-                layer.fill([ribbon(_flip_if(strap, s), [8, 7, 7])], c, shade=.15, edge=.05, line=.85, line_color=line_color(c), volume=4)
     layer.pencil(R((-side(waist) - 5, waist + 8), (0, waist + 18), (side(waist) + 5, waist + 8)), line_color(c), 2, .6)
     if collar:
         collar_shirt(layer, mix(c, '#FFFFFF', .4), 48)
@@ -482,10 +490,12 @@ def open_jacket(layer, c, hem=900, inner_top=48, inner_hem=78, ease=30, sleeve_c
             layer.fill([_flip_if(cuff, s)], sleeve_color or mix(c, '#684A3C', .1), shade=.2, edge=.08, line=.9, line_color=line_color(c), volume=5)
     for s in (1, -1):
         if pockets == 'patch':
-            pk = R((inner_hem + 22, hem - 148), (inner_hem + 96, hem - 148), (inner_hem + 96, hem - 72), (inner_hem + 60, hem - 56), (inner_hem + 22, hem - 72))
+            left = inner_hem - 2
+            right = min(inner_hem + 80, min(side(y) for y in range(int(hem) - 148, int(hem) - 55, 10)) + ease - 9)
+            pk = R((left, hem - 148), (right, hem - 148), (right, hem - 72), ((left + right) / 2, hem - 58), (left, hem - 72))
             layer.pencil(_flip_if(pk + pk[:1], s), line_color(c), 1.9, .62, curve=False)
         elif pockets == 'slit':
-            layer.pencil(_flip_if(R((inner_hem + 30, hem - 110), (inner_hem + 90, hem - 150)), s), line_color(c), 2.4, .62, curve=False)
+            layer.pencil(_flip_if(R((inner_hem + 8, hem - 106), (side(hem - 146) + ease - 10, hem - 146)), s), line_color(c), 2.4, .62, curve=False)
         if seam:
             stitch(layer, _flip_if(R((inner_top + 22, 620), (side(620) + ease - 6, 620)), s), '#F3D9A7')
         if zipper:
